@@ -50,7 +50,7 @@ pip install pytest
 pytest                                               # runs every week's tests; unfinished weeks are skipped
 ```
 
-GitHub Actions runs the same tests on every push.
+GitHub Actions runs the same tests on every push, plus a check that every week folder follows the standard layout.
 
 ## Status
 
