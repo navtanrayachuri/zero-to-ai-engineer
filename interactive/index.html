@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI engineering head start</title>
+<meta name="claude:search" content="An interactive study roadmap drawn as a metro line, with one stop per study week from December 2026 to August 2027 across six phases: Python, intermediate Python, data structures, algorithms, data management and AI. Below it, eight interactive Phase 1 Python lessons with live visualizers, a runnable Python editor, memory-trick flip cards, predict-the-output quizzes and a checkpoint test. Resembles a transit map paired with a coding course workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: clear, encouraging, exact
+   IDEA a metro map of the year: each study week is a stop, each phase a coloured line
+   PICTURE the line itself, full width, done stops filled, this week ringed; lessons below are stations
+   COLOUR white ground, black ink, line colours red, blue, amber, green, violet, teal; night #0e1116
+   TYPE Figtree 800 for titles, Figtree text, JetBrains Mono for code
+   LAYOUT title across the top, map full width beneath, week card under it; phone: map snakes in short rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101317,#eef1f5);--soft:light-dark(#5a6270,#a3acba);--line:light-dark(#e3e6eb,#262c36);--panel:light-dark(#f5f6f8,#161b22);--code:light-dark(#0f1720,#0a0d12);--codeink:#e8edf3;--p1:#e6261f;--p2:#0a5cff;--p3:#ffb400;--p4:#00a05a;--p5:#7b3fe4;--p6:#009aa6;--ok:#00a05a;--bad:#e6261f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-weight:800;font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{color:var(--soft);font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--p2)}
+.fig{position:relative;min-height:220px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.stop{cursor:pointer}
+.stop:focus{outline:none}
+.stop:focus-visible circle{stroke-width:5}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px 20px;margin-top:14px}
+.wk-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wk-head strong{font-size:22px;font-weight:800}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.pill.p3{color:#101317}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:18px}
+.legend div{border-top:6px solid;padding-top:8px;font-size:14px}
+.legend b{display:block;font-size:15px}
+.legend span{color:var(--soft)}
+button,.btn{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+input,select,textarea{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;padding:8px 10px;min-height:44px}
+textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;width:100%;line-height:1.5}
+label{font-weight:600;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tab{display:flex;align-items:center;gap:8px;padding:0 14px}
+.tab i{width:14px;height:14px;border-radius:50%;border:3px solid var(--p1);display:inline-block}
+.tab.done i{background:var(--p1)}
+.tab[aria-selected=true]{background:var(--p1);border-color:var(--p1);color:#fff}
+.tab[aria-selected=true] i{border-color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+pre,.scroll{overflow-x:auto}
+pre,code{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:var(--panel);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.55;margin:0}
+.runner textarea{background:var(--code);color:var(--codeink);border-color:var(--code);min-height:220px;resize:vertical}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;white-space:pre-wrap;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;margin-top:8px}
+.out.err{border-color:var(--bad)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.flip{text-align:left;height:auto;min-height:110px;padding:14px;border-radius:12px;border:1.5px solid var(--p1);background:var(--bg);font-weight:600;line-height:1.35;display:flex;flex-direction:column;gap:8px}
+.flip small{font-weight:400;color:var(--soft);font-size:13px}
+.flip.open{background:var(--p1);color:#fff}
+.flip.open small{color:#fff}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{color:var(--soft);font-size:15px;margin-top:6px;min-height:1em}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.checks input{min-height:0;width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--p1)}
+.viz{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.boxes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bx{min-width:52px;text-align:center;border:2px solid var(--soft);border-radius:8px;padding:6px 6px 4px;font:600 16px "JetBrains Mono",monospace}
+.bx small{display:block;font:400 12px Figtree,sans-serif;color:var(--soft)}
+.bx.on{border-color:var(--p1);background:color-mix(in srgb,var(--p1) 14%,transparent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"JetBrains Mono",monospace}
+.tagrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.tagn{border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:800}
+.tagv{border:2px solid var(--p1);border-radius:8px;padding:3px 12px;font-family:"JetBrains Mono",monospace;background:color-mix(in srgb,var(--p1) 12%,transparent)}
+.ghost{border:2px dashed var(--soft);color:var(--soft);border-radius:8px;padding:3px 12px;font-family:"JetBrains Mono",monospace}
+.codeline{font-family:"JetBrains Mono",monospace;font-size:14px;padding:3px 8px;border-radius:6px}
+.codeline.cur{background:color-mix(in srgb,var(--p3) 35%,transparent)}
+.codeline.past{color:var(--soft)}
+.flow div{padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);margin:6px 0;font-family:"JetBrains Mono",monospace;font-size:14px}
+.flow .hit{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.flow .miss{color:var(--soft)}
+.flow .skip{color:var(--soft);border-style:dashed}
+.lamp{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:8px;font-weight:800;color:#fff}
+.bar{height:14px;background:var(--p1);border-radius:4px}
+.score{font-size:clamp(28px,4vw,40px);font-weight:800}
+.muted{color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.stop circle{transition:r .2s}.flip{transition:background .2s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Navtan's AI engineering head start</h1>
+  <p class="lede">34 study weeks, Dec 14, 2026 to Aug 22, 2027, about 8 to 10 hours a week, starting from zero. Tap any stop to see that week. Your ticks are saved in this browser only.</p>
+  <div class="fig" id="map" aria-label="Metro map of the study year"></div>
+  <div id="wkcard" class="card" aria-live="polite"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="nav"><a href="#lessons">Phase 1 lessons</a><a href="#quiz">Phase 1 checkpoint quiz</a><a href="#print">Printable guides</a></nav>
+ </div>
+</header>
+
+<section class="band" id="lessons" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Phase 1: Python foundations and logical thinking</h2>
+  <p class="lede">Eight lessons. Read the big idea, play with the visualizer, run and change the code, flip the memory cards, then answer the predict-the-output questions.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="lesson"></div>
+ </div>
+</section>
+
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Phase 1 checkpoint quiz</h2>
+  <p class="lede">Take it closed-book at the end of week 8. Passing is 9 of 11 here, plus the 4 written questions in the printable guide.</p>
+  <div class="row"><span class="score" id="qscore">0 / 11</span><button id="qreset">Reset quiz</button></div>
+  <div id="qlist"></div>
+ </div>
+</section>
+
+<footer class="band" id="print">
+ <div class="wrap">
+  <h3>Printable guides</h3>
+  <p>The same material as printable documents, with week-by-week tables, the full practice sets, written quiz questions and an answer key:</p>
+  <p><a href="../ROADMAP.md">Head-start roadmap</a> &nbsp;·&nbsp; <a href="../phases/phase-1-python-foundations/README.md">Phase 1 study guide</a></p>
+  <p class="muted">Python runs in your browser through Pyodide; the first run downloads about 10 MB.</p>
+ </div>
+</footer>
+
+<script>
+{
+const PH=[
+ {n:1,name:"Python foundations",c:"var(--p1)",w:"1 to 8",d:"Dec 14 to Feb 7",chk:"Writes a 50 to 100 line program from an English description"},
+ {n:2,name:"Intermediate Python",c:"var(--p2)",w:"9 to 13",d:"Feb 8 to Mar 14",chk:"Builds a tested app with classes and files, on GitHub"},
+ {n:3,name:"Data structures",c:"var(--p3)",w:"14 to 20",d:"Mar 15 to May 2",chk:"Builds lists, stacks, queues, hash maps, BSTs from scratch"},
+ {n:4,name:"Algorithms",c:"var(--p4)",w:"21 to 26",d:"May 17 to Jun 27",chk:"Solves 30 easy and 10 medium problems"},
+ {n:5,name:"Data management",c:"var(--p5)",w:"27 to 31",d:"Jun 28 to Aug 1",chk:"Designs a database and analyzes data with pandas"},
+ {n:6,name:"AI launchpad",c:"var(--p6)",w:"32 to 34",d:"Aug 2 to Aug 22",chk:"Trains a model and ships an AI capstone"}];
+const W=[
+[1,1,"Setup, print, variables, data types","\"About me\" profile card"],
+[2,1,"Input, math operators, strings, f-strings","Tip and unit-converter calculator"],
+[3,1,"Booleans, if/elif/else, truth tables","Grade calculator and leap-year checker"],
+[4,1,"Loops: while, for, range; trace tables","Number guessing game"],
+[5,1,"Functions, parameters, return, scope","A toolbox of 10 small functions"],
+[6,1,"Lists and tuples, indexing, slicing","Class marks analyzer"],
+[7,1,"Dictionaries, sets, string methods","Word-frequency counter"],
+[8,1,"Problem-solving method and debugging","Phase 1 project and checkpoint quiz"],
+[9,2,"Files, CSV, exceptions","Expense tracker that saves to a file"],
+[10,2,"Modules, packages, pip, virtual environments","Quote or weather fetcher using a library"],
+[11,2,"Classes and objects (OOP)","Bank account and student classes"],
+[12,2,"Comprehensions, lambdas, testing with pytest","Tests for the Phase 1 toolbox"],
+[13,2,"Git and GitHub, reading docs","Command-line to-do app on GitHub"],
+[14,3,"Big-O thinking, arrays and dynamic lists","Time list operations and graph them"],
+[15,3,"Linked lists","A linked list class from scratch"],
+[16,3,"Stacks and queues","Bracket checker and print-queue simulator"],
+[17,3,"Hash tables (how dict works)","A tiny hash map"],
+[18,3,"Trees and binary search trees","BST insert, search, traversals"],
+[19,3,"Heaps and priority queues","Top-k scores leaderboard"],
+[20,3,"Graphs: representation","Friend-network explorer"],
+[0,0,"Flex weeks: AP exams and finals","Light review only, 2 to 3 hours"],
+[21,4,"Recursion","Factorial, Fibonacci, Tower of Hanoi"],
+[22,4,"Searching: linear and binary search","Binary search 5 ways"],
+[23,4,"Sorting: bubble, selection, insertion, merge, quick","Sorting race visualizer"],
+[24,4,"Two pointers, sliding window, prefix sums","10 practice problems"],
+[25,4,"Graph search: BFS and DFS","Maze solver"],
+[26,4,"Greedy and intro dynamic programming","Coin change, climbing stairs; checkpoint"],
+[27,5,"Data formats: CSV, JSON, APIs","Pull public data from an API into files"],
+[28,5,"SQL basics with SQLite","Query a school or movie database"],
+[29,5,"Database design: tables, keys, joins","Design a library database"],
+[30,5,"NumPy arrays and vectors","Grade statistics with NumPy"],
+[31,5,"pandas: clean, filter, group, plot","Analyze a real dataset"],
+[32,6,"Math for ML in code","Fit a line by hand, then with NumPy"],
+[33,6,"First machine learning model with scikit-learn","Predict house prices or classify flowers"],
+[34,6,"Calling an AI model API; capstone","A small AI study-helper app on GitHub"]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const start=new Date(2026,11,14);
+const fmt=d=>MON[d.getMonth()]+" "+d.getDate();
+W.forEach((w,i)=>{const off=i<=20?i:i+1;const a=new Date(start);a.setDate(a.getDate()+7*off);const b=new Date(a);b.setDate(b.getDate()+(w[0]===0?13:6));w.push(a,b)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let S={done:{},prac:{},quiz:{}};
+try{const t=JSON.parse(localStorage.getItem("navtan-headstart-v1")||"null");if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem("navtan-headstart-v1",JSON.stringify(S))}catch(e){}};
+const today=new Date();
+let curIdx=W.findIndex(w=>today>=w[4]&&today<=new Date(w[5].getTime()+864e5-1));
+if(curIdx<0)curIdx=today<start?0:W.length-1;
+let sel=curIdx;
+const pc=p=>p?PH[p-1].c:"var(--soft)";
+
+const map=document.getElementById("map");
+const drawMap=()=>{
+ const Wd=map.clientWidth;const per=Wd>=1000?18:Wd>=700?12:Wd>=440?9:6;
+ const rows=Math.ceil(W.length/per);const rowH=Wd<520?72:86;const mx=rowH/2+14,top=34;
+ const gap=(Wd-2*mx)/(per-1);const H=top+rows*rowH-10;map.style.height=H+"px";
+ const pos=W.map((w,i)=>{const r=Math.floor(i/per),k=i%per;const x=r%2?Wd-mx-k*gap:mx+k*gap;return[x,top+r*rowH]});
+ let segs="";
+ for(let i=1;i<W.length;i++){const[a,b]=[pos[i-1],pos[i]];const col=pc(W[i][1]);
+  if(a[1]===b[1])segs+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="8" stroke-linecap="round" ${W[i][0]===0?'stroke-dasharray="2 10"':''}/>`;
+  else{const rr=(b[1]-a[1])/2;const sw=a[0]>Wd/2?1:0;segs+=`<path d="M${a[0]} ${a[1]} A${rr} ${rr} 0 0 ${sw} ${b[0]} ${b[1]}" fill="none" stroke="${col}" stroke-width="8"/>`}}
+ let stops="",labels="";
+ W.forEach((w,i)=>{const[x,y]=pos[i];const col=pc(w[1]);const done=S.done[i];const isSel=i===sel,isCur=i===curIdx;
+  stops+=`<g class="stop" data-i="${i}" tabindex="0" role="button" aria-label="Week ${w[0]||"flex"}: ${esc(w[2])}">${isCur?`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 3"/>`:""}<circle cx="${x}" cy="${y}" r="${isSel?11:8}" fill="${done?col:"var(--bg)"}" stroke="${isSel?"var(--ink)":col}" stroke-width="${isSel?4:3}"/><circle cx="${x}" cy="${y}" r="22" fill="transparent"/></g>`;
+  if(w[0]&&(Wd>=520||w[0]%2===1||isSel))labels+=`<text x="${x}" y="${y+30}" text-anchor="middle" font-size="12" font-weight="${isSel?800:400}" fill="var(--soft)">${w[0]}</text>`;
+  const first=W.findIndex(v=>v[1]===w[1]);if(first===i&&w[1])labels+=`<text x="${x}" y="${y-20}" text-anchor="${x>Wd-140?"end":x<140?"start":"middle"}" font-size="14" font-weight="800" fill="var(--ink)">${w[1]} · ${esc(PH[w[1]-1].name)}</text>`;});
+ map.innerHTML=`<svg role="img" aria-label="Metro map: 34 study weeks in six coloured phases">${segs}${stops}${labels}</svg>`;
+};
+const ro=new ResizeObserver(drawMap);ro.observe(map);
+map.addEventListener("click",e=>{const g=e.target.closest(".stop");if(g){sel=+g.dataset.i;render()}});
+map.addEventListener("keydown",e=>{const g=e.target.closest(".stop");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=+g.dataset.i;render();setTimeout(()=>{const n=map.querySelector(`.stop[data-i="${sel}"]`);n&&n.focus()},0)}});
+
+const wkcard=document.getElementById("wkcard");
+const drawCard=()=>{const w=W[sel];const p=w[1];
+ wkcard.innerHTML=`<div class="wk-head"><strong>${w[0]?"Week "+w[0]:"Flex weeks"}</strong><span>${fmt(w[4])} to ${fmt(w[5])}</span>${p?`<span class="pill p${p}" style="background:${pc(p)}">Phase ${p} · ${esc(PH[p-1].name)}</span>`:""}${sel===curIdx?`<span class="muted">${today<start?"Up first":"This week"}</span>`:""}</div>
+ <p style="margin-top:8px"><b>Topic:</b> ${esc(w[2])}<br><b>Build or practice:</b> ${esc(w[3])}</p>
+ <div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="wkdone" style="width:22px;height:22px;min-height:0;accent-color:${pc(p)}" ${S.done[sel]?"checked":""}> Week finished</label>
+ ${p===1?`<button class="primary" id="openl">Open the week ${w[0]} lesson</button>`:p?`<span class="muted">Phase ${p} lessons come after Phase 1 is reviewed.</span>`:""}
+ <button id="prevw" aria-label="Previous week">Previous</button><button id="nextw" aria-label="Next week">Next</button></div>`;
+ wkcard.querySelector("#wkdone").onchange=e=>{S.done[sel]=e.target.checked;save();render()};
+ const o=wkcard.querySelector("#openl");if(o)o.onclick=()=>{lessonN=w[0];drawLesson();document.getElementById("lessons").scrollIntoView()};
+ wkcard.querySelector("#prevw").onclick=()=>{sel=Math.max(0,sel-1);render()};
+ wkcard.querySelector("#nextw").onclick=()=>{sel=Math.min(W.length-1,sel+1);render()};
+};
+document.getElementById("legend").innerHTML=PH.map(p=>`<div style="border-color:${p.c}"><b>${p.n} · ${esc(p.name)}</b>Weeks ${p.w} · ${p.d}<br><span>Done when he ${esc(p.chk.charAt(0).toLowerCase()+p.chk.slice(1))}</span></div>`).join("");
+const render=()=>{drawMap();drawCard();drawTabs()};
+
+/* ---------- Phase 1 lessons ---------- */
+const L=[
+{t:"Variables and data types",idea:"A program runs top to bottom, one line at a time. A <b>variable</b> is a name tag stuck on a value. <code>=</code> means: work out the right side, then stick the tag on the result.",viz:"tags",
+code:`name = "Navtan"        # str: text, in quotes
+age = 17               # int: whole number
+height_m = 1.75        # float: has a decimal point
+is_student = True      # bool: True or False
+
+score = 10
+score = score + 5      # right side first: 10 + 5
+print(name, "is", age)
+print("score:", score)
+print(type(height_m))`,
+tricks:[["Right side runs first","In x = x + 1, Python finishes the maths, then moves the tag."],["Quotes make it words","\"5\" + \"5\" is \"55\"; 5 + 5 is 10."],["Names: snake_case","Letters, digits, underscores; never start with a digit."]],
+quiz:[["a = 3\nb = a\na = 10\nprint(b)",["3","10","13"],0,"b's tag stayed on 3; only a's tag moved to 10."],["print(type(\"3.0\"))",["<class 'float'>","<class 'str'>","<class 'int'>"],1,"Quotes make it a string, even if it looks like a number."],["x = 4\nx = x * 2 + 1\nprint(x)",["9","12","4"],0,"Right side first: 4 × 2 + 1 = 9."]],
+prac:["Variables for name, school, graduation year, favourite subject; print one sentence with all four","Swap x = 1 and y = 2 using x, y = y, x","Build: a boxed profile card made of print and * characters"]},
+{t:"Input, maths and strings",idea:"Programs follow <b>Input, Process, Output</b>. <code>input()</code> always gives text, so convert with <code>int()</code> before maths. <code>//</code> gives the whole part of a division and <code>%</code> the remainder.",viz:"ops",
+code:`total = int(input("Minutes? "))
+hours = total // 60
+minutes = total % 60
+print(f"{hours}h {minutes}m")
+
+word = "PYTHON"
+print(word[0], word[-1], len(word))
+print(word.lower(), word * 2)`,inputs:"135",
+tricks:[["// is the hours, % is the leftover minutes","Every time, money or digit-splitting problem uses this pair."],["Even check","n % 2 == 0"],["Input gives text","Wrap input() in int() or float() before maths."],["f for format, curly for code","Inside { } in an f-string, Python runs the code."]],
+quiz:[["print(17 // 5, 17 % 5)",["3 2","3.4 2","2 3"],0,"17 = 5 × 3 + 2."],["print(\"ha\" * 3)",["hahaha","ha3","error"],0,"A string times a number repeats it."],["print(\"3\" + \"4\")",["7","34","error"],1,"Two strings join end to end."]],
+prac:["Tip calculator: bill and tip %, print tip and total with 2 decimals","Celsius to Fahrenheit: F = C × 9/5 + 32","Print the digits of 472 separately using only // and %","Build: a unit-converter menu"]},
+{t:"Decisions and logic",idea:"<code>if</code>, <code>elif</code> and <code>else</code> pick one path. Python checks top to bottom and runs <b>only the first condition that is True</b>. <code>and</code> needs everything True; <code>or</code> needs anything True.",viz:"logic",
+code:`score = int(input("Score: "))
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+print("Grade:", grade)
+
+year = 2028
+leap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+print(year, "leap year?", leap)`,inputs:"85",
+tricks:[["One = sets, two == asks","x = 5 stores; x == 5 asks a question."],["AND is a strict parent, OR is a chill parent","AND: everything must be True. OR: anything will do."],["The colon opens a door, the indent is the room","Every if ends with : and its body is indented 4 spaces."],["First True wins","Only one branch of an if/elif chain ever runs."]],
+quiz:[["s = 75\nif s >= 60:\n    print(\"pass\")\nelif s >= 70:\n    print(\"good\")",["pass","good","pass good"],0,"First True wins; the elif is never checked."],["print(not (True and False))",["True","False"],0,"True and False is False; not False is True."],["print(True or False and False)",["True","False"],0,"and binds tighter: False and False is False; True or False is True."]],
+prac:["Positive, negative or zero","Entry allowed only if age >= 13 and has a ticket","Truth table for not (A and B) vs (not A) or (not B)","Build: grade calculator plus leap-year checker"]},
+{t:"Loops and trace tables",idea:"<code>for</code> repeats a known number of times or walks through a collection; <code>while</code> repeats until something changes. The <b>accumulator</b> pattern (start a total, add each time round) is the most used loop in programming.",viz:"loop",
+code:`total = 0
+for n in range(1, 5):
+    total = total + n
+    print("n =", n, " total =", total)
+print("final:", total)
+
+x = 1
+while x < 50:
+    x = x * 3
+print("x ends at", x)`,
+tricks:[["range stops one short, like a fence","range(1, 6) gives 1, 2, 3, 4, 5."],["for = playlist, while = alarm clock","A known list of songs vs ringing until switched off."],["Every while needs an exit","Something inside must change the condition. Ctrl+C stops a runaway loop."],["break leaves, continue skips","break exits the loop now; continue jumps to the next round."]],
+quiz:[["for i in range(3):\n    print(i, end=\" \")",["0 1 2","1 2 3","0 1 2 3"],0,"range(3) starts at 0 and stops before 3."],["t = 0\nfor n in [3, 5, 7]:\n    t += n\nprint(t)",["15","7","357"],0,"Accumulator: 0 + 3 + 5 + 7."],["print(list(range(10, 0, -3)))",["[10, 7, 4, 1]","[10, 7, 4]","[9, 6, 3]"],0,"Start 10, step -3, stop before 0."]],
+prac:["7 times table from 7 × 1 to 7 × 12","Sum of even numbers 1 to 100 (2550)","Read numbers until 0, then print sum and average","Build: number guessing game with random.randint(1, 100)"]},
+{t:"Functions",idea:"A function is a named recipe: write it once with <code>def</code>, call it many times. Inputs go in as <b>parameters</b>; the answer comes back with <code>return</code>. <code>print</code> only shows a value; <code>return</code> hands it over.",viz:"func",
+code:`def area(width, height):
+    return width * height
+
+def is_even(n):
+    return n % 2 == 0
+
+def count_evens(limit):
+    count = 0
+    for i in range(1, limit + 1):
+        if is_even(i):
+            count += 1
+    return count
+
+print(area(4, 5))
+print(count_evens(10))`,
+tricks:[["A function is a vending machine","Coins in (arguments), button (call), snack out (return value)."],["print is talking, return is handing over","Saying the answer is not giving someone the paper."],["DRY: Don't Repeat Yourself","Copy-pasted twice? Make it a function."],["Good names are verbs","calculate_tip, is_valid, get_average."]],
+quiz:[["def f(x):\n    return x * x\nprint(f(f(2)))",["16","8","4"],0,"Inside first: f(2) = 4, then f(4) = 16."],["def g(x):\n    print(x * 2)\nr = g(5)\nprint(r)",["10 then None","10 then 10","None"],0,"g prints 10 but returns nothing, so r is None."],["def h(a, b=2):\n    return a ** b\nprint(h(3))",["9","6","8"],0,"b defaults to 2, so 3 ** 2 = 9."]],
+prac:["max_of_three(a, b, c) without max()","is_vowel(letter)","celsius_to_f(c) used in a loop for 0 to 100","Build: a toolbox of 10 functions (is_prime, factorial, reverse_string, ...)"]},
+{t:"Lists, tuples and slicing",idea:"A <b>list</b> is a row of numbered lockers starting at 0. It can grow and change. A <b>tuple</b> is locked. Slices read <code>list[start:stop:step]</code>, and stop is never included.",viz:"slice",
+code:`marks = [72, 85, 91, 64, 88]
+print(marks[0], marks[-1], len(marks))
+marks.append(95)
+marks[3] = 70
+print(marks)
+print(marks[1:3], marks[::-1])
+
+highest = marks[0]
+total = 0
+for m in marks:
+    total += m
+    if m > highest:
+        highest = m
+print("average", round(total / len(marks), 1), "highest", highest)`,
+tricks:[["Count from zero","Like the ground floor being floor 0."],["-1 is always the last","No need to know the length."],["Slices are like range","Stop is a fence, not a post."],["Tuple = tied up","It cannot change after it is made."]],
+quiz:[["nums = [4, 8, 15, 16, 23, 42]\nprint(nums[1:4], nums[-2])",["[8, 15, 16] 23","[4, 8, 15] 23","[8, 15, 16, 23] 42"],0,"Index 1 up to, not including, 4; -2 is second from last."],["a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",["[1, 2, 3, 4]","[1, 2, 3]","error"],0,"a and b are two tags on the same list."],["print([10, 20, 30, 40][::2])",["[10, 30]","[20, 40]","[10, 20]"],0,"Every second item from the start."]],
+prac:["Print first, last and middle of 5 favourite foods","New list of only marks above 80","Reverse a list without [::-1] or .reverse()","Build: marks analyzer with average, highest, lowest, pass count"]},
+{t:"Dictionaries, sets and strings",idea:"A <b>dictionary</b> maps a key to a value, like a contact list. A <b>set</b> keeps only unique items. Counting things in a dictionary is one of the most common patterns in programming and in AI text processing.",viz:"dict",
+code:`text = "the cat and the hat and the bat"
+counts = {}
+for word in text.split():
+    if word in counts:
+        counts[word] += 1
+    else:
+        counts[word] = 1
+print(counts)
+
+ages = {"Navtan": 17, "Asha": 15}
+ages["Ravi"] = 19
+for name, age in ages.items():
+    print(name, age)
+print(set(["red", "blue", "red"]))`,
+tricks:[["A dictionary is a real dictionary","Look up the word (key), read the meaning (value)."],["Keys are unique, like roll numbers","Two pairs can never share a key."],["Square to get, curly to make","d[key] reads; { } makes dicts and sets."],["split breaks, join glues","\"a b\".split() and \"-\".join(list)."]],
+quiz:[["d = {\"a\": 1}\nd[\"b\"] = d[\"a\"] + 1\nprint(d)",["{'a': 1, 'b': 2}","{'b': 2}","error"],0,"A new key b gets a's value plus 1."],["print(len({\"a\", \"b\", \"a\"}))",["2","3"],0,"Sets drop duplicates."],["print(\"banana\".count(\"a\"))",["3","2","1"],0,"b-a-n-a-n-a has three a's."]],
+prac:["Country to capital lookup with an \"unknown\" fallback","Count each letter in your full name","Shared friends with set(a) & set(b)","Build: top-5 word-frequency counter"]},
+{t:"Problem solving and debugging",idea:"Don't start by typing. Use <b>UPER</b>: Understand (inputs, outputs, examples), Plan (steps in plain English), Execute (code a step, run, repeat), Reflect (tricky inputs, simpler way). Read errors from the bottom line up.",viz:"uper",
+code:`def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+for n in [1, 2, 7, 8, 97]:
+    print(n, is_prime(n))`,
+tricks:[["UPER = You PERform","Understand, Plan, Execute, Reflect."],["Errors read bottom up, code reads top down","The last line names the error; the line above says where."],["Small steps, run often","No more than about ten lines between runs."],["Rubber-duck it","Explain each line out loud; the bug appears halfway."]],
+quiz:[["print(\"5\" + 3)",["TypeError","8","53"],0,"Text and a number can't be added; convert first."],["nums = [1, 2, 3]\nprint(nums[3])",["IndexError","3","None"],0,"The last index is len - 1 = 2."],["def avg(n):\n    t = 0\n    for x in n:\n        t += x\n        return t / len(n)\nprint(avg([2, 4]))",["1.0","3.0","6.0"],0,"return is inside the loop, so it returns after the first item: 2 / 2."]],
+prac:["Write the UPER plan for FizzBuzz before coding it","Make 5 deliberate errors and read each message","Build: Phase 1 project (quiz game, text adventure or finance tracker)"]}];
+
+const tabs=document.getElementById("tabs"),lesson=document.getElementById("lesson");
+let lessonN=Math.min(8,Math.max(1,W[curIdx][1]===1?W[curIdx][0]:1));
+const m=location.hash.match(/^#week-([1-8])$/);if(m)lessonN=+m[1];
+const drawTabs=()=>{tabs.innerHTML=L.map((l,i)=>`<button class="tab${S.done[i]?" done":""}" role="tab" aria-selected="${lessonN===i+1}" data-n="${i+1}"><i></i>Week ${i+1}</button>`).join("")};
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){lessonN=+b.dataset.n;drawTabs();drawLesson()}});
+
+const quizHTML=(qs,key)=>qs.map((q,i)=>`<div class="q" data-k="${key}-${i}"><pre>${esc(q[0])}</pre><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why"></div></div>`).join("");
+const wireQuiz=(root,qs,key,cb)=>{root.querySelectorAll(".q").forEach((d,i)=>{const q=qs[i];const k=key+"-"+i;
+ const show=j=>{d.querySelectorAll(".opts button").forEach((b,jj)=>{b.classList.toggle("right",jj===q[2]);b.classList.toggle("wrong",jj===j&&j!==q[2])});d.querySelector(".why").textContent=(j===q[2]?"Right. ":"Not quite. ")+q[3]};
+ if(S.quiz[k]!==undefined)show(S.quiz[k]);
+ d.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;S.quiz[k]=j;save();show(j);cb&&cb()})})};
+
+const drawLesson=()=>{const l=L[lessonN-1];const w=W[lessonN-1];
+ lesson.innerHTML=`<div class="card" style="background:var(--bg)">
+ <div class="wk-head"><strong>Week ${lessonN}: ${esc(l.t)}</strong><span>${fmt(w[4])} to ${fmt(w[5])}</span></div>
+ <p style="margin-top:8px">${l.idea}</p>
+ <div class="grid2"><div><h3>See it</h3><div class="viz" id="viz"></div></div>
+ <div class="runner"><h3>Run it, then change it</h3><textarea id="code" spellcheck="false" aria-label="Python code">${esc(l.code)}</textarea>
+ <div class="row" style="margin-top:8px"><label for="stdin">Typed inputs</label><input id="stdin" value="${esc(l.inputs||"")}" placeholder="one per line, use ; to separate" style="flex:1"><button class="primary" id="run">Run</button><button id="resetc">Reset</button></div>
+ <div class="out" id="out">Press Run. Predict the output first.</div></div></div>
+ <h3>Memory tricks: tap to flip</h3><div class="flips">${l.tricks.map(t=>`<button class="flip"><span>${esc(t[0])}</span><small>Tap to see why</small></button>`).join("")}</div>
+ <div class="grid2"><div><h3>Predict the output</h3>${quizHTML(l.quiz,"w"+lessonN)}</div>
+ <div><h3>This week's practice</h3><ul class="checks">${l.prac.map((p,i)=>`<li><input type="checkbox" id="pr${lessonN}-${i}" ${S.prac[lessonN+"-"+i]?"checked":""}><label for="pr${lessonN}-${i}" style="font-weight:400;font-size:16px">${esc(p)}</label></li>`).join("")}</ul>
+ <p class="muted" style="margin-top:10px">Full practice sets and answers are in the printable Phase 1 study guide.</p></div></div></div>`;
+ lesson.querySelectorAll(".flip").forEach((b,i)=>b.onclick=()=>{const o=b.classList.toggle("open");b.querySelector("small").textContent=o?l.tricks[i][1]:"Tap to see why"});
+ wireQuiz(lesson,l.quiz,"w"+lessonN);
+ lesson.querySelectorAll(".checks input").forEach(c=>c.onchange=()=>{S.prac[c.id.slice(2)]=c.checked;save()});
+ lesson.querySelector("#run").onclick=runPy;
+ lesson.querySelector("#resetc").onclick=()=>{lesson.querySelector("#code").value=l.code;lesson.querySelector("#out").textContent="Press Run."};
+ VIZ[l.viz](lesson.querySelector("#viz"));
+};
+
+/* ---------- Pyodide runner ---------- */
+let py=null,pyLoading=null;
+const loadPy=()=>pyLoading||(pyLoading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js";s.onload=()=>loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"}).then(p=>{py=p;res(p)},rej);s.onerror=()=>rej(new Error("Could not download Python"));document.head.appendChild(s)}));
+async function runPy(){const out=lesson.querySelector("#out");out.classList.remove("err");
+ if(!py)out.textContent="Starting Python in your browser (about 10 MB the first time)...";
+ try{const p=await loadPy();let buf="";const ins=lesson.querySelector("#stdin").value.split(/[;\n]/).map(s=>s.trim()).filter(s=>s!=="");
+  p.setStdout({batched:s=>{buf+=s+"\n"}});p.setStderr({batched:s=>{buf+=s+"\n"}});
+  p.setStdin({stdin:()=>ins.length?ins.shift():null});
+  p.runPython("import builtins\n_ri=builtins.input\ndef _inp(prompt=''):\n    print(prompt, end='')\n    v=_ri()\n    print(v)\n    return v\nbuiltins.input=_inp");
+  try{p.runPython(lesson.querySelector("#code").value)}catch(e){const msg=String(e.message||e).trim().split("\n");buf+="\n"+msg.slice(-3).join("\n");out.classList.add("err")}
+  p.runPython("import builtins\nbuiltins.input=_ri");
+  out.textContent=buf.trim()||"(no output)";
+ }catch(e){out.classList.add("err");out.textContent="Python could not start here: "+e.message+". The code still works in VS Code."}}
+
+/* ---------- Visualizers ---------- */
+const VIZ={
+tags(el){const prog=[["name","\"Navtan\""],["age","17"],["score","10"],["score","score + 5"],["best","score"],["score","0"]];let k=0;
+ const step=()=>{const env={},left=[];const vals={"score + 5":()=>String(+env.score+5),"score":()=>env.score};
+  for(let i=0;i<k;i++){const[n,e]=prog[i];const v=vals[e]?vals[e]():e;if(env[n]!==undefined&&!Object.entries(env).some(([nn,vv])=>nn!==n&&vv===env[n]))left.push(env[n]);env[n]=v}
+  el.innerHTML=`<div>${prog.map((p,i)=>`<div class="codeline ${i===k-1?"cur":i<k?"":"past"}">${esc(p[0]+" = "+p[1])}</div>`).join("")}</div><hr style="border:0;border-top:1px solid var(--line)">
+  ${Object.keys(env).length?Object.entries(env).map(([n,v])=>`<div class="tagrow"><span class="tagn">${esc(n)}</span><span aria-hidden="true">→</span><span class="tagv">${esc(v)}</span></div>`).join(""):`<p class="muted">No tags yet. Press Step.</p>`}
+  ${left.length?`<p class="muted" style="margin-top:8px">Left behind: ${left.map(v=>`<span class="ghost">${esc(v)}</span>`).join(" ")}</p>`:""}
+  <div class="row" style="margin-top:10px"><button class="primary" id="st">Step</button><button id="sr">Restart</button><span class="muted">Line ${k} of ${prog.length}</span></div>`;
+  el.querySelector("#st").onclick=()=>{if(k<prog.length){k++;step()}};el.querySelector("#sr").onclick=()=>{k=0;step()}};step()},
+ops(el){el.innerHTML=`<div class="row"><label>a <input id="oa" type="number" value="17" style="width:90px"></label><label>b <input id="ob" type="number" value="5" style="width:90px"></label></div><div class="scroll"><table id="ot"></table></div>
+ <label for="ow" style="display:block;margin-top:12px">A word, as numbered boxes</label><input id="ow" value="PYTHON" maxlength="14"><div class="boxes" id="obx"></div>`;
+ const up=()=>{const a=+el.querySelector("#oa").value,b=+el.querySelector("#ob").value;const fl=(x,y)=>Math.floor(x/y),md=(x,y)=>((x%y)+y)%y;
+  const r=[["a + b",a+b],["a - b",a-b],["a * b",a*b],["a / b",b?+(a/b).toFixed(4):"ZeroDivisionError"],["a // b",b?fl(a,b):"ZeroDivisionError"],["a % b",b?md(a,b):"ZeroDivisionError"],["a ** b",Math.abs(b)<=30?a**b:"very big"]];
+  el.querySelector("#ot").innerHTML="<tr><th>Python</th><th>Result</th></tr>"+r.map(x=>`<tr><td><code>${x[0]}</code></td><td class="n">${esc(x[1])}</td></tr>`).join("");
+  const w=el.querySelector("#ow").value;el.querySelector("#obx").innerHTML=[...w].map((c,i)=>`<div class="bx">${esc(c)}<small>${i} · ${i-w.length}</small></div>`).join("")};
+ el.querySelectorAll("input").forEach(i=>i.oninput=up);up()},
+logic(el){el.innerHTML=`<div class="row"><button id="la">A = True</button><button id="lb">B = False</button></div><div class="scroll"><table id="lt" style="margin-top:8px"></table></div>
+ <label for="ls" style="display:block;margin-top:14px">Score: <b id="lv">85</b></label><input id="ls" type="range" min="0" max="100" value="85" style="width:100%;padding:0"><div class="flow" id="lf"></div>`;
+ let A=true,B=false;const lamp=b=>`<span class="lamp" style="background:${b?"var(--ok)":"var(--bad)"}">${b?"True":"False"}</span>`;
+ const up=()=>{el.querySelector("#la").textContent="A = "+(A?"True":"False");el.querySelector("#lb").textContent="B = "+(B?"True":"False");
+  el.querySelector("#lt").innerHTML=`<tr><td><code>A and B</code></td><td>${lamp(A&&B)}</td></tr><tr><td><code>A or B</code></td><td>${lamp(A||B)}</td></tr><tr><td><code>not A</code></td><td>${lamp(!A)}</td></tr>`;
+  const s=+el.querySelector("#ls").value;el.querySelector("#lv").textContent=s;const tests=[[90,"A"],[80,"B"],[70,"C"]];let found=false;
+  el.querySelector("#lf").innerHTML=tests.map(([t,g])=>{if(found)return`<div class="skip">score >= ${t}? never checked</div>`;if(s>=t){found=true;return`<div class="hit">score >= ${t}? True → grade = ${g}</div>`}return`<div class="miss">score >= ${t}? False</div>`}).join("")+(found?`<div class="skip">else: skipped</div>`:`<div class="hit">else → grade = F</div>`)};
+ el.querySelector("#la").onclick=()=>{A=!A;up()};el.querySelector("#lb").onclick=()=>{B=!B;up()};el.querySelector("#ls").oninput=up;up()},
+loop(el){el.innerHTML=`<div class="row"><label>start <input id="r1" type="number" value="1" style="width:76px"></label><label>stop <input id="r2" type="number" value="5" style="width:76px"></label><label>step <input id="r3" type="number" value="1" style="width:76px"></label></div>
+ <p style="margin-top:8px"><code id="rc"></code> gives:</p><div class="boxes" id="rb"></div><p class="muted">Trace table for <code>total = total + n</code>:</p><div class="scroll"><table id="rt"></table></div><div class="row" style="margin-top:8px"><button class="primary" id="rs">Next pass</button><button id="rr">Restart</button></div>`;
+ let k=0;const nums=()=>{const a=+el.querySelector("#r1").value,b=+el.querySelector("#r2").value,c=+el.querySelector("#r3").value||1;const o=[];for(let i=a;c>0?i<b:i>b;i+=c){o.push(i);if(o.length>40)break}return o};
+ const up=()=>{const a=el.querySelector("#r1").value,b=el.querySelector("#r2").value,c=el.querySelector("#r3").value;el.querySelector("#rc").textContent=`range(${a}, ${b}${c==="1"?"":", "+c})`;
+  const ns=nums();el.querySelector("#rb").innerHTML=ns.length?ns.map((n,i)=>`<div class="bx ${i<k?"on":""}">${n}</div>`).join(""):`<span class="muted">nothing: the loop body never runs</span>`;
+  let t=0,rows="";ns.slice(0,k).forEach((n,i)=>{rows+=`<tr><td class="n">${i+1}</td><td class="n">${n}</td><td class="n">${t}</td><td class="n">${t+n}</td></tr>`;t+=n});
+  el.querySelector("#rt").innerHTML=`<tr><th>Pass</th><th>n</th><th>total before</th><th>total after</th></tr>`+(rows||`<tr><td colspan="4" class="muted">total = 0 before the loop</td></tr>`)};
+ el.querySelectorAll("input").forEach(i=>i.oninput=()=>{k=0;up()});el.querySelector("#rs").onclick=()=>{if(k<nums().length)k++;up()};el.querySelector("#rr").onclick=()=>{k=0;up()};up()},
+func(el){const F={"area(width, height)":[2,(a,b)=>a*b],"is_even(n)":[1,a=>a%2===0?"True":"False"],"double(x)":[1,a=>a*2],"to_f(c)":[1,a=>+(a*9/5+32).toFixed(2)]};
+ el.innerHTML=`<label for="fs">Pick a machine</label><select id="fs" style="width:100%">${Object.keys(F).map(k=>`<option>${k}</option>`).join("")}</select>
+ <div class="row" style="margin-top:10px"><input id="f1" type="number" value="4" style="width:90px" aria-label="first argument"><input id="f2" type="number" value="5" style="width:90px" aria-label="second argument"><button class="primary" id="fg">Call it</button></div>
+ <div class="row" style="margin-top:10px"><label><input type="radio" name="fm" value="r" checked style="min-height:0"> uses return</label><label><input type="radio" name="fm" value="p" style="min-height:0"> uses print only</label></div><div class="out" id="fo"></div>`;
+ const go=()=>{const k=el.querySelector("#fs").value,[n,f]=F[k];el.querySelector("#f2").style.display=n===2?"":"none";const a=+el.querySelector("#f1").value,b=+el.querySelector("#f2").value;const v=f(a,b);const ret=el.querySelector("input[name=fm]:checked").value==="r";const call=k.split("(")[0]+"("+(n===2?a+", "+b:a)+")";
+  el.querySelector("#fo").textContent=ret?`result = ${call}\n  → the machine hands back ${v}\nresult is now ${v}; you can use it: result + 1 = ${typeof v==="number"?v+1:"(not a number)"}`:`result = ${call}\n  → the screen shows ${v}\nresult is now None: nothing was handed back`};
+ el.querySelectorAll("select,input").forEach(i=>{i.oninput=go;i.onchange=go});el.querySelector("#fg").onclick=go;go()},
+slice(el){el.innerHTML=`<label for="sl">The list</label><input id="sl" value="10, 20, 30, 40, 50, 60" style="width:100%">
+ <div class="row" style="margin-top:10px"><label>start <input id="s1" value="1" style="width:70px"></label><label>stop <input id="s2" value="4" style="width:70px"></label><label>step <input id="s3" value="" placeholder="1" style="width:70px"></label></div>
+ <div class="boxes" id="sb"></div><p>Result: <code id="sr"></code></p><p class="muted">Try start -2 and stop blank, or step -1 with start and stop blank.</p>`;
+ const up=()=>{const xs=el.querySelector("#sl").value.split(",").map(s=>s.trim()).filter(Boolean);const n=xs.length;const g=id=>{const v=el.querySelector(id).value.trim();return v===""?null:parseInt(v,10)};
+  let st=g("#s3");if(st===0||Number.isNaN(st))st=null;const step=st??1;let a=g("#s1"),b=g("#s2");
+  const norm=(v,def,lo,hi)=>{if(v===null||Number.isNaN(v))return def;if(v<0)v+=n;return Math.min(Math.max(v,lo),hi)};
+  a=step>0?norm(a,0,0,n):norm(a,n-1,-1,n-1);b=step>0?norm(b,n,0,n):norm(b,-1,-1,n-1);
+  const idx=[];for(let i=a;step>0?i<b:i>b;i+=step)idx.push(i);
+  el.querySelector("#sb").innerHTML=xs.map((x,i)=>`<div class="bx ${idx.includes(i)?"on":""}">${esc(x)}<small>${i} · ${i-n}</small></div>`).join("");
+  const s=t=>el.querySelector(t).value.trim();el.querySelector("#sr").textContent=`nums[${s("#s1")}:${s("#s2")}${s("#s3")?":"+s("#s3"):""}] = [${idx.map(i=>xs[i]).join(", ")}]`};
+ el.querySelectorAll("input").forEach(i=>i.oninput=up);up()},
+dict(el){el.innerHTML=`<label for="dt">Paste any text</label><textarea id="dt" rows="4" style="font-family:Figtree,sans-serif;font-size:16px">the cat and the hat and the bat sat on the mat</textarea><div class="scroll"><table id="dd" style="margin-top:8px"></table></div><p class="muted" id="dn"></p>`;
+ const up=()=>{const ws=el.querySelector("#dt").value.toLowerCase().match(/[a-z0-9']+/g)||[];const c={};ws.forEach(w=>c[w]=(c[w]||0)+1);const e=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,8);const mx=e.length?e[0][1]:1;
+  el.querySelector("#dd").innerHTML=`<tr><th>key</th><th>value</th><th style="width:45%"></th></tr>`+e.map(([k,v])=>`<tr><td><code>"${esc(k)}"</code></td><td class="n">${v}</td><td><div class="bar" style="width:${v/mx*100}%"></div></td></tr>`).join("");
+  el.querySelector("#dn").textContent=`${ws.length} words, ${Object.keys(c).length} unique (that is len(set(words))).`};
+ el.querySelector("#dt").oninput=up;up()},
+uper(el){const E=[["SyntaxError","if x > 3\n    print(x)","Missing colon, bracket or quote.","if x > 3:"],["IndentationError","def f():\nreturn 1","Body not indented 4 spaces.","    return 1"],["NameError","print(totl)","A name that was never assigned, often a typo.","print(total)"],["TypeError","\"5\" + 3","Mixing text and numbers.","int(\"5\") + 3"],["IndexError","[1, 2, 3][3]","Asking for a locker past the end.","[1, 2, 3][2]"],["KeyError","{\"a\": 1}[\"b\"]","That key is not in the dictionary.","d.get(\"b\", 0)"]];
+ el.innerHTML=`<div class="flow"><div class="hit"><b>U</b>nderstand: inputs, outputs, 3 examples</div><div class="hit"><b>P</b>lan: steps in plain English</div><div class="hit"><b>E</b>xecute: code one step, run, repeat</div><div class="hit"><b>R</b>eflect: tricky inputs, simpler way?</div></div>
+ <label for="es" style="display:block;margin-top:12px">Error decoder</label><select id="es" style="width:100%">${E.map(e=>`<option>${e[0]}</option>`).join("")}</select><div id="eo" style="margin-top:8px"></div>`;
+ const up=()=>{const e=E[el.querySelector("#es").selectedIndex];el.querySelector("#eo").innerHTML=`<pre>${esc(e[1])}</pre><p style="margin-top:8px"><b>Means:</b> ${esc(e[2])}<br><b>Fix:</b> <code>${esc(e[3])}</code></p>`};
+ el.querySelector("#es").onchange=up;up()}};
+
+/* ---------- Checkpoint quiz ---------- */
+const CQ=[["print(7 // 2, 7 % 2)",["3 1","3.5 1","3 0.5"],0,"// keeps the whole part, % the remainder."],["x = 5\nx = x * 2 + 1\nprint(x)",["11","15","5"],0,"Right side first."],["print(\"4\" * 2)",["44","8","error"],0,"String repetition."],["s = 75\nif s >= 60:\n    print(\"pass\")\nelif s >= 70:\n    print(\"good\")",["pass","good","pass good"],0,"First True wins."],["for i in range(3):\n    print(i, end=\" \")",["0 1 2","1 2 3","0 1 2 3"],0,"range stops one short."],["total = 0\nfor n in [3, 5, 7]:\n    total += n\nprint(total)",["15","7","0"],0,"Accumulator."],["nums = [4, 8, 15, 16, 23, 42]\nprint(nums[1:4], nums[-2])",["[8, 15, 16] 23","[8, 15, 16, 23] 42","[4, 8, 15] 23"],0,"Stop is a fence; -2 is second from last."],["d = {\"a\": 1}\nd[\"b\"] = d[\"a\"] + 1\nprint(d)",["{'a': 1, 'b': 2}","{'a': 2}","error"],0,"New key, value 2."],["def f(x):\n    return x * x\nprint(f(f(2)))",["16","8","4"],0,"Inside first."],["print(len({\"a\", \"b\", \"a\"}))",["2","3"],0,"Sets keep unique items."],["print(not (True and False))",["True","False"],0,"not False is True."]];
+const ql=document.getElementById("qlist");
+const score=()=>{let s=0;CQ.forEach((q,i)=>{if(S.quiz["cq-"+i]===q[2])s++});const el=document.getElementById("qscore");el.textContent=`${s} / ${CQ.length}`+(Object.keys(S.quiz).filter(k=>k.startsWith("cq-")).length===CQ.length?(s>=9?" · passed":" · repeat the weakest week, then retry"):"")};
+const drawQuiz=()=>{ql.innerHTML=`<div class="grid2"><div>${quizHTML(CQ.slice(0,6),"cqa")}</div><div>${quizHTML(CQ.slice(6),"cqb")}</div></div>`;
+ const cols=ql.querySelectorAll(".grid2>div");
+ [[cols[0],CQ.slice(0,6),0],[cols[1],CQ.slice(6),6]].forEach(([root,qs,off])=>{root.querySelectorAll(".q").forEach((d,i)=>{const q=qs[i],k="cq-"+(i+off);
+  const show=j=>{d.querySelectorAll(".opts button").forEach((b,jj)=>{b.classList.toggle("right",jj===q[2]);b.classList.toggle("wrong",jj===j&&j!==q[2])});d.querySelector(".why").textContent=(j===q[2]?"Right. ":"Not quite. ")+q[3]};
+  if(S.quiz[k]!==undefined)show(S.quiz[k]);
+  d.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(S.quiz[k]!==undefined)return;const j=+b.dataset.j;S.quiz[k]=j;save();show(j);score()})})});score()};
+document.getElementById("qreset").onclick=()=>{Object.keys(S.quiz).filter(k=>k.startsWith("cq-")).forEach(k=>delete S.quiz[k]);save();drawQuiz()};
+
+drawCard();drawTabs();drawLesson();drawQuiz();
+window.addEventListener("hashchange",()=>{const mm=location.hash.match(/^#week-([1-8])$/);if(mm){lessonN=+mm[1];drawTabs();drawLesson()}});
+}
+</script>
+</body>
+</html>
