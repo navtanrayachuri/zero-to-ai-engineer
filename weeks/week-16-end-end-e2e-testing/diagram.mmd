@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph s1["Full E2E critical path sequence"]
+  n1["Sign up"]
+  n2["Create deck"]
+  n1 --> n2
+  n3["Add card"]
+  n2 --> n3
+  n4["Study review"]
+  n3 --> n4
+  n5["Verify analytics"]
+  n4 --> n5
+  n6["Delete account"]
+  n5 --> n6
+  end

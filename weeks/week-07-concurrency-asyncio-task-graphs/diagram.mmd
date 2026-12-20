@@ -1,0 +1,12 @@
+gantt
+  title Three 1-second API calls
+  dateFormat ss
+  axisFormat %Ss
+  section Sequential (3 s)
+  call A :a1, 00, 1s
+  call B :a2, after a1, 1s
+  call C :a3, after a2, 1s
+  section asyncio.gather (about 1 s)
+  call A :b1, 00, 1s
+  call B :b2, 00, 1s
+  call C :b3, 00, 1s

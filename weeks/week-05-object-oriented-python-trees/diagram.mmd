@@ -1,0 +1,29 @@
+classDiagram
+  class Card {
+    +str front
+    +str back
+    +datetime due
+    +__lt__(other)
+  }
+  class Scheduler {
+    <<abstract>>
+    +next_card() Card
+  }
+  class RandomScheduler
+  class MinHeapDueScheduler {
+    -list heap
+  }
+  class CardRepository {
+    <<abstract>>
+    +save(card)
+    +all() list
+  }
+  class JsonCardRepository
+  Scheduler <|-- RandomScheduler : inheritance
+  Scheduler <|-- MinHeapDueScheduler : inheritance
+  CardRepository <|-- JsonCardRepository : inheritance
+  MinHeapDueScheduler o-- Card : composition (holds cards)
+  class CardFactory {
+    +create(kind, data) Card
+  }
+  CardFactory ..> Card : creates

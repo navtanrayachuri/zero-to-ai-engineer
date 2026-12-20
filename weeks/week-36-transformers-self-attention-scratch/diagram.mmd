@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph s1["Decoder-only Transformer block anatomy"]
+  n1["LayerNorm"]
+  n2["Masked Multi-Head Attention"]
+  n1 --> n2
+  n3["+ Residual"]
+  n2 --> n3
+  n4["LayerNorm"]
+  n3 --> n4
+  n5["FFN"]
+  n4 --> n5
+  n6["+ Residual"]
+  n5 --> n6
+  end

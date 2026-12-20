@@ -1,0 +1,2 @@
+flowchart LR
+  src["src/scholarstack<br/>source code"] --> lint["ruff<br/>lint + format"] --> types["mypy<br/>type check"] --> test["pytest<br/>tests"] --> build["uv build<br/>wheel"] --> cli["uv tool install<br/>scholarstack CLI"] --> pub["TestPyPI<br/>v0.1.0"]

@@ -1,0 +1,7 @@
+flowchart LR
+  subgraph s1["Autoregressive data shift"]
+  n1["Input: [t0..t3]"]
+  n2["Target: [t1..t4]"]
+  n1 --> n2
+  end
+  n3["cosine LR warmup schedule"]

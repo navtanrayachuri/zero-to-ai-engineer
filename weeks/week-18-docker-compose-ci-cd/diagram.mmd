@@ -1,0 +1,7 @@
+flowchart LR
+  subgraph s1["Multi-stage Docker build"]
+  n1["Builder stage"]
+  n2["Slim runtime image"]
+  n1 --> n2
+  end
+  n3["GitHub Actions CI DAG"]

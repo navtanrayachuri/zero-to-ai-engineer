@@ -1,0 +1,8 @@
+flowchart LR
+  subgraph s1["The Testing Pyramid"]
+  n1["fast unit tests"]
+  n2["integration tests"]
+  n1 --> n2
+  n3["targeted E2E tests"]
+  n2 --> n3
+  end

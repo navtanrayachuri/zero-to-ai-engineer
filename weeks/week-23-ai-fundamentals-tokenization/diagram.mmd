@@ -1,0 +1,14 @@
+flowchart LR
+  n1["Text"]
+  n2["BPE Tokenizer"]
+  n1 --> n2
+  n3["Token IDs"]
+  n2 --> n3
+  n4["Forward Pass"]
+  n3 --> n4
+  n5["Probability Distribution"]
+  n4 --> n5
+  n6["Sampling"]
+  n5 --> n6
+  n7["Next Token loop"]
+  n6 --> n7

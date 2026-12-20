@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph s1["3-stage RLHF"]
+  n1["SFT"]
+  n2["Reward Model"]
+  n1 --> n2
+  n3["PPO"]
+  n2 --> n3
+  end
+  subgraph s2["streamlined DPO"]
+  n4["SFT"]
+  n5["Direct Preference Optimization"]
+  n4 --> n5
+  end

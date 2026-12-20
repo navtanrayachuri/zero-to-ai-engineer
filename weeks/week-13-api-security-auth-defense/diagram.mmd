@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph s1["JWT authentication sequence diagram"]
+  n1["Login"]
+  n2["Verify hash"]
+  n1 --> n2
+  n3["Sign token"]
+  n2 --> n3
+  n4["Bearer header"]
+  n3 --> n4
+  n5["Middleware check"]
+  n4 --> n5
+  n6["Protected route"]
+  n5 --> n6
+  end

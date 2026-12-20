@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph s1["Stateful agent graph"]
+  n1["Plan"]
+  n2["Execute Tool Command"]
+  n1 --> n2
+  n3["Observe"]
+  n2 --> n3
+  n4["Check Approval Gate"]
+  n3 --> n4
+  n5["Respond / Stop at Max Steps"]
+  n4 --> n5
+  end

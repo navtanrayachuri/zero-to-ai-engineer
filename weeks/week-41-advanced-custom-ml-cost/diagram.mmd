@@ -1,0 +1,9 @@
+flowchart LR
+  n1["Teacher-Student Distillation"]
+  subgraph s1["Production Cascade Router"]
+  n2["Query"]
+  n3["Fast Classifier"]
+  n2 --> n3
+  n4["Confidence ≥ 0.85? Return : Escalate to RAG/LLM"]
+  n3 --> n4
+  end

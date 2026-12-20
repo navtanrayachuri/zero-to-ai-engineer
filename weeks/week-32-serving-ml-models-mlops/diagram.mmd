@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph s1["End-to-end MLOps loop"]
+  n1["Data"]
+  n2["Training"]
+  n1 --> n2
+  n3["MLflow Registry"]
+  n2 --> n3
+  n4["FastAPI Serving"]
+  n3 --> n4
+  n5["Logs"]
+  n4 --> n5
+  n6["Drift Alert"]
+  n5 --> n6
+  n7["Retrain"]
+  n6 --> n7
+  end

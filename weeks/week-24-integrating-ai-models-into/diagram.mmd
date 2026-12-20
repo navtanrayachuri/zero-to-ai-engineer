@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph s1["Resilient LLM gateway"]
+  n1["Client"]
+  n2["FastAPI"]
+  n1 --> n2
+  n3["Semantic Cache"]
+  n2 --> n3
+  n4["Primary Model"]
+  n3 --> n4
+  n5["Fallback Model"]
+  n4 --> n5
+  n6["Pydantic Validator"]
+  n5 --> n6
+  n7["SSE Stream"]
+  n6 --> n7
+  end

@@ -1,0 +1,12 @@
+flowchart LR
+  n1["Document"]
+  n2["Chunker"]
+  n1 --> n2
+  n3["Embedding Model"]
+  n2 --> n3
+  n4["HNSW layered graph index"]
+  n3 --> n4
+  n5["Query Embedding"]
+  n5 --> n4
+  n6["Top-k Similarity Search"]
+  n6 --> n5

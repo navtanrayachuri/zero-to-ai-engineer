@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph s1["Observability pipeline"]
+  n1["FastAPI + OTel"]
+  n2["Prometheus/Loki/Tempo"]
+  n1 --> n2
+  n3["Grafana"]
+  n2 --> n3
+  n4["Alertmanager"]
+  n3 --> n4
+  end

@@ -1,0 +1,9 @@
+flowchart LR
+  n1["Single-node RAM execution (Pandas)"]
+  subgraph s1["distributed Spark cluster execution"]
+  n2["Driver"]
+  n3["Workers"]
+  n2 --> n3
+  n4["Partition Shuffle"]
+  n3 --> n4
+  end

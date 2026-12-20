@@ -1,0 +1,11 @@
+flowchart LR
+  n1["Guardrail pipeline"]
+  subgraph s1["Automated LLM Eval Pipeline"]
+  n2["Golden Dataset"]
+  n3["Candidate RAG"]
+  n2 --> n3
+  n4["Judge"]
+  n3 --> n4
+  n5["Pass/Fail CI Gate"]
+  n4 --> n5
+  end

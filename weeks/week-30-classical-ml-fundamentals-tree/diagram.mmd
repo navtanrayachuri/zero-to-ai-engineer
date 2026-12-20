@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph s1["Leakage-free ML pipeline"]
+  n1["Raw Data"]
+  n2["Split FIRST"]
+  n1 --> n2
+  n3["Fit Transform on Train Only"]
+  n2 --> n3
+  n4["Train"]
+  n3 --> n4
+  n5["Tune on Val"]
+  n4 --> n5
+  n6["Test"]
+  n5 --> n6
+  end

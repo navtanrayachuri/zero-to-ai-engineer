@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph req["One web request"]
+    you["You type a URL in the browser or run curl"] --> dns["DNS: name to IP address"]
+    dns --> srv["Server receives the HTTP request"]
+    srv --> fs["Server reads files or a database"]
+    fs --> resp["HTTP response: status + body"]
+    resp --> you
+  end
+  subgraph venv["Your laptop: isolated environments"]
+    sys["System Python"] -.-> a[".venv for project A<br/>its own packages"]
+    sys -.-> b[".venv for project B<br/>its own packages"]
+  end

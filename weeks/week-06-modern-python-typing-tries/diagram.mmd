@@ -1,0 +1,8 @@
+flowchart LR
+  subgraph deco["@timer decorator: a wrapper around your function"]
+    call["call study()"] --> wrap["wrapper: start clock"] --> fn["original study() runs"] --> stop["wrapper: stop clock, log time"] --> ret["return result"]
+  end
+  subgraph trie["Trie prefix search: typing 'pyt'"]
+    root(("root")) --> p(("p")) --> y(("y")) --> t(("t")) --> h(("h")) --> o(("o")) --> n(("n: 'python'"))
+    t --> o2(("o")) --> r(("r")) --> c(("c")) --> hh(("h: 'pytorch'"))
+  end

@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph s1["FastAPI request lifecycle"]
+  n1["Client"]
+  n2["ASGI/Uvicorn"]
+  n1 --> n2
+  n3["Pydantic DTO"]
+  n2 --> n3
+  n4["DI Container"]
+  n3 --> n4
+  n5["Route"]
+  n4 --> n5
+  n6["DB"]
+  n5 --> n6
+  n7["JSON Response"]
+  n6 --> n7
+  end

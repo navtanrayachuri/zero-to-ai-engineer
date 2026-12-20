@@ -1,132 +1,153 @@
-# Navtan's AI engineering head-start roadmap
+# Zero to AI Engineer: 42-week roadmap
 
+Forty-two self-paced weeks take a curious beginner from a first terminal command to a fine-tuned, deployed and monitored AI system. Every week adds a piece to one flagship project, **ScholarStack**, an AI study assistant that starts as a Python command-line tool in Week 1 and ends as a full LLM application in Week 42.
 
-Navtan goes from zero code to building and testing real programs, data structures, algorithms, SQL and a first machine learning model in 34 study weeks, at about 8 to 10 hours a week, before Penn State's fall 2027 semester.
+## At a glance
 
-Companion files: the [Phase 1 study guide](phases/phase-1-python-foundations/README.md) and the [interactive roadmap and lessons](interactive/index.html) (open it in a browser; it runs Python right on the page).
+| Assumption | Value |
+| --- | --- |
+| Who it is for | Curious 12th graders and self-taught beginners |
+| Prerequisites | Basic high-school algebra and a laptop |
+| Pace | 42 numbered weeks, about 8 to 10 hours each, no fixed calendar dates: move on when a week's Silver challenge passes |
+| Cost | Zero by default: local Docker, SQLite and DuckDB, LocalStack to simulate AWS, free Google Colab and Kaggle GPUs |
+| Language | Python 3 |
 
-## Assumptions
+Data structures and algorithms, software design patterns and system design are not separate courses here. Each one appears in the week where engineers actually use it; the [cross-cutting index](SYLLABUS.md#cross-cutting-index) lists where.
 
-The plan assumes Navtan starts as a beginner with about 8 to 10 hours a week. Change any line below and the pace can be stretched or compressed.
-
-| Assumption | Value used | If different |
-| --- | --- | --- |
-| Starting level | Never written a real program | Has some coding: skip to Phase 1 week 5 after the Phase 1 checkpoint quiz |
-| Time per week | 8 to 10 hours (about 1 hour on weekdays, 3 to 4 on weekends) | 5 hours: stretch each phase about 1.5x and drop Phase 6 |
-| Start date | Monday, Dec 14, 2026 | Shift every week by the same amount |
-| End date | Sunday, Aug 22, 2027, about when fall classes start |  |
-| Weeks | 34 study weeks plus 2 flex weeks (May 3 to 16) for AP exams, finals and graduation |  |
-| Language | Python 3 (the latest release from python.org) |  |
-| Tools | VS Code editor, a GitHub account, and a paper notebook |  |
-
-Why this order matches Penn State: the AI Engineering plan starts with CMPSC 131 (programming fundamentals) in the first fall and CMPSC 132 (data structures) in the first spring, then discrete math and algorithm courses in year two ([Penn State bulletin](https://bulletins.psu.edu/undergraduate/colleges/engineering/artificial-intelligence-engineering-bs)). Phases 1 to 4 cover the core of those first two programming courses before he arrives, so the first year becomes review instead of new ground.
-
-## The six phases at a glance
+## The six phases
 
 ```mermaid
 flowchart TD
-  P1["Phase 1 · Python foundations and logical thinking<br/>Weeks 1-8 · Dec 14 to Feb 7"]
-  P2["Phase 2 · Intermediate Python and tools<br/>Weeks 9-13 · Feb 8 to Mar 14"]
-  P3["Phase 3 · Data structures<br/>Weeks 14-20 · Mar 15 to May 2"]
-  F["Flex · May 3 to 16 · AP exams and finals"]
-  P4["Phase 4 · Algorithms<br/>Weeks 21-26 · May 17 to Jun 27"]
-  P5["Phase 5 · Data management<br/>Weeks 27-31 · Jun 28 to Aug 1"]
-  P6["Phase 6 · AI launchpad<br/>Weeks 32-34 · Aug 2 to Aug 22"]
-  P1 --> P2 --> P3 --> F --> P4 --> P5 --> P6
+  P1["Phase 1 · Foundations, DSA & Modern Python<br/>Weeks 1 to 8 · ScholarStack v0.1"]
+  P2["Phase 2 · Databases, Big Data & Backend System Design<br/>Weeks 9 to 14 · ScholarStack v0.2"]
+  P3["Phase 3 · Testing, Cloud, Multi-Region & Production System Design<br/>Weeks 15 to 22 · ScholarStack v0.3"]
+  P4["Phase 4 · Applied AI & GenAI System Design<br/>Weeks 23 to 28 · ScholarStack v0.4"]
+  P5["Phase 5 · Math, Classical ML & Deep Learning<br/>Weeks 29 to 35 · ScholarStack v0.5"]
+  P6["Phase 6 · Building, Fine-Tuning & Scaling Custom AI/ML Models<br/>Weeks 36 to 42 · ScholarStack v1.0"]
+  P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
 
-Each phase builds on the one above it: Python first, then the tools to build bigger programs, then the data structures and algorithms that Penn State's CMPSC 132 and year-two courses rely on, then data and AI.
-
-## Week-by-week plan
-
-Each week has one topic, one practice set and one small thing to build. Tick the Done column as weeks finish; a week that slips simply pushes the rest back.
-
-| Week | Dates | Phase | Topic | Build or practice | Done |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Dec 14 to 20 | 1 Python foundations | Setup, print, variables, data types | "About me" program that prints a profile card |  |
-| 2 | Dec 21 to 27 | 1 | Input, math operators, strings, f-strings | Tip and unit-converter calculator |  |
-| 3 | Dec 28 to Jan 3 | 1 | Booleans, if/elif/else, truth tables | Grade calculator and leap-year checker |  |
-| 4 | Jan 4 to 10 | 1 | Loops: while, for, range; trace tables | Number guessing game |  |
-| 5 | Jan 11 to 17 | 1 | Functions, parameters, return, scope | A toolbox of 10 small functions |  |
-| 6 | Jan 18 to 24 | 1 | Lists and tuples, indexing, slicing | Class marks analyzer (max, min, average) |  |
-| 7 | Jan 25 to 31 | 1 | Dictionaries, sets, string methods | Word-frequency counter |  |
-| 8 | Feb 1 to 7 | 1 | Problem-solving method and debugging | Phase 1 project: text adventure or quiz game; checkpoint quiz |  |
-| 9 | Feb 8 to 14 | 2 Intermediate Python | Files, CSV, exceptions | Expense tracker that saves to a file |  |
-| 10 | Feb 15 to 21 | 2 | Modules, packages, pip, virtual environments | Weather or quote fetcher using a library |  |
-| 11 | Feb 22 to 28 | 2 | Classes and objects (OOP) | Bank account and student classes |  |
-| 12 | Mar 1 to 7 | 2 | Comprehensions, lambdas, testing with pytest | Tests for the Phase 1 toolbox |  |
-| 13 | Mar 8 to 14 | 2 | Git and GitHub, reading docs | Phase 2 project: command-line to-do app on GitHub |  |
-| 14 | Mar 15 to 21 | 3 Data structures | Big-O thinking, arrays and dynamic lists | Time list operations and graph the results |  |
-| 15 | Mar 22 to 28 | 3 | Linked lists | Build a linked list class from scratch |  |
-| 16 | Mar 29 to Apr 4 | 3 | Stacks and queues | Bracket checker and print-queue simulator |  |
-| 17 | Apr 5 to 11 | 3 | Hash tables (how dict works) | Build a tiny hash map |  |
-| 18 | Apr 12 to 18 | 3 | Trees and binary search trees | BST insert, search, traversals |  |
-| 19 | Apr 19 to 25 | 3 | Heaps and priority queues | Top-k scores leaderboard |  |
-| 20 | Apr 26 to May 2 | 3 | Graphs: representation | Phase 3 project: friend-network explorer |  |
-| Flex | May 3 to 16 |  | AP exams and finals | Light review only, 2 to 3 hours |  |
-| 21 | May 17 to 23 | 4 Algorithms | Recursion | Factorial, Fibonacci, Tower of Hanoi |  |
-| 22 | May 24 to 30 | 4 | Searching: linear and binary search | Binary search 5 ways |  |
-| 23 | May 31 to Jun 6 | 4 | Sorting: bubble, selection, insertion, merge, quick | Sorting race visualizer |  |
-| 24 | Jun 7 to 13 | 4 | Two pointers, sliding window, prefix sums | 10 practice problems |  |
-| 25 | Jun 14 to 20 | 4 | Graph search: BFS and DFS | Maze solver |  |
-| 26 | Jun 21 to 27 | 4 | Greedy and intro dynamic programming | Coin change, climbing stairs; Phase 4 checkpoint |  |
-| 27 | Jun 28 to Jul 4 | 5 Data management | Data formats: CSV, JSON, APIs | Pull public data from an API into files |  |
-| 28 | Jul 5 to 11 | 5 | SQL basics with SQLite | Query a school or movie database |  |
-| 29 | Jul 12 to 18 | 5 | Database design: tables, keys, joins | Design a library database |  |
-| 30 | Jul 19 to 25 | 5 | NumPy arrays and vectors | Grade statistics with NumPy |  |
-| 31 | Jul 26 to Aug 1 | 5 | pandas: clean, filter, group, plot | Phase 5 project: analyze a real dataset |  |
-| 32 | Aug 2 to 8 | 6 AI launchpad | Math for ML in code: vectors, mean, variance, slope | Fit a line by hand, then with NumPy |  |
-| 33 | Aug 9 to 15 | 6 | First machine learning model with scikit-learn | Predict house prices or classify flowers |  |
-| 34 | Aug 16 to 22 | 6 | Calling an AI model API; capstone | Capstone: a small AI study-helper app on GitHub |  |
-
-## How each week runs
-
-Every week follows the same five-step loop, so Navtan never wonders what to do next. Typing code by hand matters more than reading it.
-
-| Day | Time | What to do |
+| Phase | Weeks | Capstone you ship |
 | --- | --- | --- |
-| Monday | 1 hour | Read the week's lesson in the study guide; type every example and run it |
-| Tuesday | 1 hour | Predict-then-run drills: guess the output on paper first, then check |
-| Wednesday | 1 hour | Practice problems, easiest first |
-| Thursday | 1 hour | Harder problems; when stuck for 20 minutes, look at a hint, never the full answer |
-| Saturday | 2 to 3 hours | Build the week's project |
-| Sunday | 1 hour | Review: flashcards of the week's memory tricks, explain one idea out loud, fix last week's mistakes |
+| 1 · Foundations, DSA & Modern Python | 1 to 8 | CLI ScholarStack v0.1: a flashcard and study-log manager, packaged and installable via uv/pip. |
+| 2 · Databases, Big Data & Backend System Design | 9 to 14 | ScholarStack v0.2: a containerized FastAPI backend with PostgreSQL, Redis caching and a PySpark analytics pipeline. |
+| 3 · Testing, Cloud, Multi-Region & Production System Design | 15 to 22 | ScholarStack v0.3: CI/CD-tested, Dockerized, load-tested, deployed to multi-instance/multi-region AWS (or simulated locally with Terraform + LocalStack), with live dashboards and alerts. |
+| 4 · Applied AI & GenAI System Design | 23 to 28 | ScholarStack v0.4: a production RAG and tool-calling AI tutor with automated evaluation, guardrails, token/cost tracking and streaming endpoints. |
+| 5 · Math, Classical ML & Deep Learning | 29 to 35 | ScholarStack v0.5: a trained, tracked, served and drift-monitored model predicting flashcard recall probability (forgetting curve), plus a PyTorch neural model. |
+| 6 · Building, Fine-Tuning & Scaling Custom AI/ML Models | 36 to 42 | ScholarStack v1.0: your own trained and fine-tuned mini-LLM behind a fast quantized inference server, benchmarked against commercial APIs, and documented as a full system design portfolio piece. |
+
+## Week by week
+
+Each week links to its folder: lesson, diagram, Bronze, Silver and Gold challenges, and tests.
+
+### Phase 1: Foundations, DSA & Modern Python
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 1 | [Developer Environment, Linux CLI & How the Web Works](weeks/week-01-developer-environment-linux-cli/README.md) | Client-server model, latency vs. throughput intuition, environment isolation. |
+| 2 | [Git, GitHub & Collaborative Workflows](weeks/week-02-git-github-collaborative-workflows/README.md) | Directed Acyclic Graph |
+| 3 | [Python Core Fundamentals & Recursion](weeks/week-03-python-core-fundamentals-recursion/README.md) | Call stack mechanics, recursion vs. iteration, base cases, and stack overflow intuition. |
+| 4 | [Core Data Structures, Files & Big-O Intuition](weeks/week-04-core-data-structures-files/README.md) | Big-O time & space complexity |
+| 5 | [Object-Oriented Python, Trees/Heaps & Classic Design Patterns](weeks/week-05-object-oriented-python-trees/README.md) | Binary Trees, Binary Search Trees intuition, and Min-Heaps / Priority Queues |
+| 6 | [Modern Python — Typing, Tries & Behavioral Patterns](weeks/week-06-modern-python-typing-tries/README.md) | Trie |
+| 7 | [Concurrency, Asyncio & Task Graphs](weeks/week-07-concurrency-asyncio-task-graphs/README.md) | Graphs & Topological Sort |
+| 8 | [Packaging, Tooling & Phase 1 Capstone](weeks/week-08-packaging-tooling-phase-1/README.md) | Facade pattern |
+
+### Phase 2: Databases, Big Data & Backend System Design
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 9 | [SQL Mastery, B-Trees & Relational Design](weeks/week-09-sql-mastery-b-trees/README.md) | B-Tree & B+Tree balanced search tree mechanics |
+| 10 | [SQL & NoSQL Connections, Transactions & Persistence Patterns](weeks/week-10-sql-nosql-connections-transactions/README.md) | Repository, Unit of Work |
+| 11 | [Data Engineering — Pandas & DuckDB vs. PySpark](weeks/week-11-data-engineering-pandas-duckdb/README.md) | External Merge Sort, Hash Partitioning, and MapReduce |
+| 12 | [FastAPI Fundamentals & API Design Principles](weeks/week-12-fastapi-fundamentals-api-design/README.md) | Dependency Injection |
+| 13 | [API Security, Auth & Defense-in-Depth](weeks/week-13-api-security-auth-defense/README.md) | Middleware / Interceptor pattern |
+| 14 | [Caching, Queues, Rate Limiting & LRU Internals](weeks/week-14-caching-queues-rate-limiting/README.md) | LRU Cache from scratch |
+
+### Phase 3: Testing, Cloud, Multi-Region & Production System Design
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 15 | [Unit & Integration Testing with pytest](weeks/week-15-unit-integration-testing-pytest/README.md) | Test Doubles |
+| 16 | [End-to-End (E2E) Testing & API Workflows](weeks/week-16-end-end-e2e-testing/README.md) | Page Object Model |
+| 17 | [Load, Stress & Performance Engineering](weeks/week-17-load-stress-performance-engineering/README.md) | Little's Law |
+| 18 | [Docker, Compose & CI/CD Pipelines](weeks/week-18-docker-compose-ci-cd/README.md) | Build/CI pipeline DAG scheduling |
+| 19 | [AWS Core Services (Hands-On with LocalStack First)](weeks/week-19-aws-core-services-hands/README.md) | Dead-Letter Queue |
+| 20 | [Infrastructure as Code (Terraform) & Deployment Strategies](weeks/week-20-infrastructure-as-code-terraform/README.md) | Declarative Reconciliation, Idempotent Convergence, and zero-downtime... |
+| 21 | [Multi-Instance & Multi-Region High Availability](weeks/week-21-multi-instance-multi-region/README.md) | Consistent Hashing ring algorithm |
+| 22 | [Monitoring, Observability & Incident Response](weeks/week-22-monitoring-observability-incident-response/README.md) | Probabilistic streaming sketches |
+
+### Phase 4: Applied AI & GenAI System Design
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 23 | [AI Fundamentals & Tokenization Internals](weeks/week-23-ai-fundamentals-tokenization/README.md) | Byte-Pair Encoding |
+| 24 | [Integrating AI Models into Production APIs](weeks/week-24-integrating-ai-models-into/README.md) | Adapter |
+| 25 | [Embeddings & Vector Search Internals](weeks/week-25-embeddings-vector-search/README.md) | Nearest Neighbor Search — brute-force O(n·d) vs. HNSW |
+| 26 | [Retrieval-Augmented Generation (RAG) Architecture](weeks/week-26-retrieval-augmented-generation-rag/README.md) | Inverted Index |
+| 27 | [AI Agents, Tool Calling & Stateful Graphs](weeks/week-27-ai-agents-tool-calling/README.md) | Finite State Machines |
+| 28 | [LLM Evaluations, Guardrails & Security Architecture](weeks/week-28-llm-evaluations-guardrails-security/README.md) | Chain of Responsibility |
+
+### Phase 5: Math, Classical ML & Deep Learning
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 29 | [Just-in-Time Math for ML (Visual & Code-First)](weeks/week-29-just-time-math-ml/README.md) | Memoization / Dynamic Programming preview |
+| 30 | [Classical ML Fundamentals & Tree Algorithms](weeks/week-30-classical-ml-fundamentals-tree/README.md) | Greedy Algorithms |
+| 31 | [Unsupervised Learning, Metrics & Error Analysis](weeks/week-31-unsupervised-learning-metrics-error/README.md) | Iterative convergence algorithms |
+| 32 | [Serving ML Models & MLOps System Design](weeks/week-32-serving-ml-models-mlops/README.md) | Registry pattern, Shadow Deployment, Canary Rollouts, Feedback Loops, and preventing... |
+| 33 | [Neural Networks & Autograd from Scratch (NumPy)](weeks/week-33-neural-networks-autograd-scratch/README.md) | Computational Graph + Reverse-Mode Topological Sort |
+| 34 | [Deep Learning with PyTorch](weeks/week-34-deep-learning-pytorch/README.md) | Template Method |
+| 35 | [CNNs, Sequence Models & Multimodal Intuition](weeks/week-35-cnns-sequence-models-multimodal/README.md) | 2D Sliding Window |
+
+### Phase 6: Building, Fine-Tuning & Scaling Custom AI/ML Models
+
+| Week | Topic | Featured DSA, pattern or design idea |
+| --- | --- | --- |
+| 36 | [Transformers & Self-Attention From Scratch](weeks/week-36-transformers-self-attention-scratch/README.md) | All-to-all pairwise graph |
+| 37 | [Pretraining a Mini-GPT From Scratch](weeks/week-37-pretraining-mini-gpt-scratch/README.md) | Top-k / Nucleus |
+| 38 | [Fine-Tuning LLMs — SFT, LoRA & QLoRA](weeks/week-38-fine-tuning-llms-sft/README.md) | Low-Rank Matrix Factorization |
+| 39 | [Alignment & Preference Tuning (DPO, RLHF & Synthetic Data)](weeks/week-39-alignment-preference-tuning-dpo/README.md) | Pairwise Ranking |
+| 40 | [Inference Optimization, Quantization & Serving Open Models](weeks/week-40-inference-optimization-quantization-serving/README.md) | KV Cache |
+| 41 | [Advanced Custom ML — Cost-Optimal Hybrid AI Systems](weeks/week-41-advanced-custom-ml-cost/README.md) | Model Cascade / Router Pattern |
+| 42 | [Final Capstone — ScholarStack v1.0 & Complete System Design Spec](weeks/week-42-final-capstone-scholarstack-v1/README.md) | Full HLD + LLD System Design Document with back-of-the-envelope capacity math |
+
+## How every week is laid out
+
+Every week folder follows the same formula, so the routine becomes muscle memory.
+
+| File | What it is |
+| --- | --- |
+| `README.md` | Explanation, key mental models and a cheat sheet |
+| `diagram.mmd` | Editable Mermaid diagram, also shown in the README |
+| `lesson.py` or `lesson.ipynb` | Runnable, heavily commented walkthrough |
+| `challenges/bronze.md` | Guided warm-up, about 30 minutes |
+| `challenges/silver.md` | Independent build, 60 to 90 minutes, auto-graded with pytest |
+| `challenges/gold.md` | Open-ended stretch, about 2 hours, portfolio-worthy |
+| `tests/` | The pytest suite that grades Silver |
+| `solution/` | Your own code for the week's challenges |
+
+## A study week
+
+| Session | Time | What to do |
+| --- | --- | --- |
+| 1 | 1 to 1.5 hours | Read the README, redraw the diagram, run `lesson.py` line by line |
+| 2 | 30 to 45 minutes | Bronze challenge |
+| 3 and 4 | 2 to 3 hours | Silver challenge until `pytest` is green |
+| 5 | about 2 hours | Gold challenge, or ScholarStack work in capstone weeks |
+| 6 | 30 minutes | Journal entry, tick PROGRESS.md, commit and push |
 
 Four habits that make it stick:
 
-1. **Predict, run, explain.** Before running code, write what it will print. A wrong guess is the most useful moment of the week.
-2. **Teach it back.** Explaining a topic to a parent in two minutes, with no notes, proves he owns it (the Feynman technique).
-3. **Spaced review.** Revisit each topic 1 day, 1 week and 1 month later. Five minutes of recall beats an hour of rereading.
-4. **Use AI as a tutor, not a ghostwriter.** Ask an AI assistant to explain an error or give a hint; write every line of the solution himself. Penn State courses test exactly what he can do alone.
+1. **Predict, run, explain.** Before running code, write down what it will print.
+2. **Teach it back.** Explain the week's diagram out loud in two minutes with no notes.
+3. **Spaced review.** Revisit each week's cheat sheet 1 day, 1 week and 1 month later.
+4. **Use AI as a tutor, not a ghostwriter.** Ask it to explain an error or give a hint, and write every line yourself.
 
-## Checkpoints
+## New to Python?
 
-A phase is done when Navtan can do its checkpoint without notes. If not, repeat its weakest week before moving on.
+Weeks 1 and 2 are about tools, and Week 3 starts Python at speed. If you have never written code, work through the [Python basics primer](primer/python-basics.md) alongside Weeks 1 to 3.
 
-| Phase | Weeks | Checkpoint: he can... |
-| --- | --- | --- |
-| 1 Python foundations and logical thinking | 1 to 8 | Write a 50 to 100 line program from a plain-English description, using loops, functions, lists and dictionaries; score 80% on the Phase 1 quiz |
-| 2 Intermediate Python and tools | 9 to 13 | Build a small app with classes, file saving and error handling, test it with pytest and publish it to GitHub |
-| 3 Data structures | 14 to 20 | Implement a linked list, stack, queue, hash map and BST from scratch, and say the Big-O of each operation |
-| 4 Algorithms | 21 to 26 | Solve 30 easy and 10 medium practice problems; explain merge sort, binary search and BFS on a whiteboard |
-| 5 Data management | 27 to 31 | Design a 3-table database, write joins and group-by queries, and clean and chart a real dataset with pandas |
-| 6 AI launchpad | 32 to 34 | Train and evaluate a scikit-learn model and ship a capstone app that calls an AI model API |
+## Where this plan comes from
 
-## Free resources
-
-The study guides in this project are the main path; these free resources back them up.
-
-| Phase | Resource | Use it for |
-| --- | --- | --- |
-| 1 and 2 | [Official Python tutorial](https://docs.python.org/3/tutorial/) | The reference for every language feature |
-| 1 and 2 | [Harvard CS50's Introduction to Programming with Python (CS50P)](https://cs50.harvard.edu/python/) | Video lectures and graded problem sets that match Phases 1 and 2 |
-| 1 | [Python Tutor](https://pythontutor.com/) | Watching code run step by step, with boxes and arrows for variables |
-| 2 | [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) | Real-life projects with files and libraries |
-| 3 and 4 | [VisuAlgo](https://visualgo.net/) | Animated data structures and sorting |
-| 3 and 4 | [LeetCode](https://leetcode.com/) easy problems | Interview-style practice from week 20 onward |
-| 5 | [SQLBolt](https://sqlbolt.com/) | Interactive SQL lessons |
-| 5 and 6 | [Kaggle Learn](https://www.kaggle.com/learn) | Short pandas and intro machine learning courses |
-
-### Sources
-
-- [Penn State Artificial Intelligence Engineering B.S., suggested academic plan](https://bulletins.psu.edu/undergraduate/colleges/engineering/artificial-intelligence-engineering-bs)
+The syllabus is in [SYLLABUS.md](SYLLABUS.md). It was written as a head start for an incoming Penn State Artificial Intelligence Engineering student; first-year courses there begin with programming fundamentals and data structures ([Penn State bulletin](https://bulletins.psu.edu/undergraduate/colleges/engineering/artificial-intelligence-engineering-bs)).

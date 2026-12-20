@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph s1["Standard PyTorch training loop"]
+  n1["zero_grad"]
+  n2["Forward"]
+  n1 --> n2
+  n3["Loss"]
+  n2 --> n3
+  n4["backward"]
+  n3 --> n4
+  n5["Clip Grads"]
+  n4 --> n5
+  n6["optimizer.step"]
+  n5 --> n6
+  end
+  n7["CPU-to-GPU pipeline"]

@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph s1["Cache-aside read path"]
+  n1["API"]
+  n2["Redis hit/miss"]
+  n1 --> n2
+  n3["Postgres"]
+  n2 --> n3
+  n4["populate TTL"]
+  n3 --> n4
+  end
+  n5["LRU doubly-linked-list eviction diagram"]

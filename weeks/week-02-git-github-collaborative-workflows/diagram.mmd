@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph trees["The three trees, plus the remote"]
+    wd["Working directory<br/>files you edit"] -- "git add" --> st["Staging area<br/>next snapshot"]
+    st -- "git commit" --> lr["Local repo<br/>history"]
+    lr -- "git push" --> gh["GitHub remote"]
+    gh -- "git pull" --> wd
+  end
+  subgraph dag["Commits form a DAG: each points to its parent"]
+    c1((c1)) --> c2((c2)) --> c3((c3))
+    c2 --> f1((f1)) --> f2((f2))
+    c3 --> m((merge))
+    f2 --> m
+  end

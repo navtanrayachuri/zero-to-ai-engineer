@@ -1,0 +1,7 @@
+flowchart LR
+  subgraph s1["Multi-region architecture"]
+  n1["Route 53"]
+  n2["Region A Primary ↔ Region B Failover"]
+  n1 --> n2
+  end
+  n3["Consistent Hashing ring"]
