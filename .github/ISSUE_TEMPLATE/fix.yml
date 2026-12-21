@@ -1,0 +1,17 @@
+name: Mistake or broken link
+description: Something in a lesson, challenge or test is wrong or unclear.
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: File path or week number, for example weeks/week-03-.../lesson.py
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true
