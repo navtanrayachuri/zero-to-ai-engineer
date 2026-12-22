@@ -31,7 +31,7 @@ print("Current folder   :", os.getcwd())
 print("Files here       :", sorted(os.listdir("."))[:10])
 
 # 3. Anatomy of a URL ----------------------------------------------------------
-url = "https://github.com/navtanrayachuri/ai-engineering-roadmap?tab=readme"
+url = "https://github.com/navtanrayachuri/zero-to-ai-engineer?tab=readme"
 parts = urlparse(url)
 print("\nURL parts:")
 print("  scheme :", parts.scheme, "  (the protocol: HTTPS = HTTP + encryption)")
