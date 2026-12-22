@@ -1,0 +1,26 @@
+name: Add a lesson, tests or practice problem
+description: Propose new content for a week.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: week
+    attributes:
+      label: Which week?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to add?
+      options:
+        - lesson.py
+        - tests for a challenge
+        - extra practice problem
+        - diagram or explanation
+        - something else
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: A short outline

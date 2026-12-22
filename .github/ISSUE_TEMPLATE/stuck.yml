@@ -1,0 +1,20 @@
+name: I got stuck
+description: A week was confusing or took much longer than expected.
+labels: ["feedback"]
+body:
+  - type: input
+    id: week
+    attributes:
+      label: Which week?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where did you get stuck, and what did you try?
+    validations:
+      required: true
+  - type: input
+    id: hours
+    attributes:
+      label: About how many hours did the week take you?
