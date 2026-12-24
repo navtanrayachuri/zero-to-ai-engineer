@@ -10,6 +10,8 @@ Terminal navigation (ls, cd, grep, pipes, permissions), VS Code setup, uv/virtua
 
 Start with the cheat sheet: [**The 25 basic terminal commands**](cli-commands.md) for Windows, Linux and macOS, with memory tricks, a practice drill and a self-check.
 
+▶ **Practise them interactively:** the [Terminal dojo](https://navtanrayachuri.github.io/zero-to-ai-engineer/week-01-terminal.html) is a pretend laptop in your browser, with 22 guided missions, flashcards and Windows and Linux/macOS modes. The source is [`interactive/week-01-terminal.html`](../../interactive/week-01-terminal.html), and you can also download it and open it straight from your computer.
+
 ## Where DSA, design patterns and system design show up
 
 - **System Design:** Client-server model, latency vs. throughput intuition, environment isolation.

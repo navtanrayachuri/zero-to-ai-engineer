@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · Terminal dojo</title>
+<meta name="claude:search" content="An interactive Week 1 lesson for learning the 25 basic terminal commands. A practice terminal runs in the browser on a pretend laptop, with Linux/macOS and Windows modes, 20 guided missions with hints and progress, a type-the-command flashcard game, and a cheat-sheet table comparing Windows CMD, Linux/macOS and PowerShell. Resembles a dark code terminal next to a checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same look as the Zero to AI Engineer map: Figtree, JetBrains Mono, Phase 1 red */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101317,#eef1f5);--soft:light-dark(#5a6270,#a3acba);--line:light-dark(#e3e6eb,#262c36);--panel:light-dark(#f5f6f8,#161b22);--term:#0f1720;--termink:#e8edf3;--p1:#e6261f;--p2:#0a5cff;--ok:#00a05a;--bad:#e6261f;--amber:#ffb400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0 0 8px}
+h3{font-weight:800;font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{color:var(--soft);font-size:17px}
+a{color:inherit}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.nav a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--p1)}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--p1);border-color:var(--p1);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft);font-size:14px}
+code,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--panel)}
+.dojo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+@media (max-width:860px){.dojo{grid-template-columns:1fr}}
+.term{background:var(--term);color:var(--termink);border-radius:14px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;display:flex;flex-direction:column;height:min(560px,70vh);overflow:hidden;border:1px solid #000}
+.term .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#1b2430;font-size:12px;color:#a3acba}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term .out{flex:1;overflow:auto;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+.term .out .cmd{color:#fff}
+.term .out .pr{color:#7ee2a8}
+.term .out .err{color:#ff8a80}
+.term .out .tip{color:#ffd27a}
+.term .out .ok{color:#7ee2a8;font-weight:600}
+.term .out .dir{color:#7fb4ff;font-weight:600}
+.term .out .dim{color:#8b95a3}
+.term form{display:flex;gap:8px;align-items:center;padding:8px 14px 12px;border-top:1px solid #243041}
+.term form .pr{color:#7ee2a8;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.term input{flex:1;background:transparent;border:0;color:#fff;font:inherit;min-height:32px;padding:0;outline:none}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.meter b{display:block;height:100%;background:var(--p1);width:0;transition:width .3s}
+ol.missions{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+ol.missions li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 4px;border-top:1px solid var(--line)}
+ol.missions li .n{width:22px;height:22px;border-radius:50%;border:3px solid var(--p1);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+ol.missions li.done .n{background:var(--p1);color:#fff}
+ol.missions li.done .t{color:var(--soft);text-decoration:line-through}
+ol.missions li.now{background:light-dark(#fff3f2,#2a1513);border-radius:8px}
+ol.missions .hint{font-size:13px;color:var(--soft);margin-top:4px}
+ol.missions .hint code{background:var(--bg);padding:1px 5px;border-radius:4px}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--p2);font-size:13px;text-decoration:underline}
+.flash{display:grid;gap:12px;max-width:720px}
+.flash .q{font-size:22px;font-weight:800}
+.flash input{font:16px "JetBrains Mono",monospace;padding:8px 12px;border-radius:10px;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.verdict{min-height:48px}
+.verdict.good{color:var(--ok);font-weight:600}
+.verdict.bad{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:800;background:var(--panel);position:sticky;top:0}
+td code{white-space:nowrap}
+.tablewrap{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.group td{background:light-dark(#fff3f2,#2a1513);font-weight:800}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+  <p class="muted"><a href="index.html">← Zero to AI Engineer map</a> · Phase 1 · Week 1</p>
+  <h1>Terminal dojo</h1>
+  <p class="lede">You'll practise the 25 basic commands on a pretend laptop that lives inside this page. Nothing you type can touch your real computer, so experiment freely. Do the missions in order, then test your memory with the flashcards.</p>
+  <nav class="nav"><a href="#dojo">Practice terminal</a><a href="#flash">Flashcards</a><a href="#sheet">Cheat sheet</a></nav>
+</div>
+</header>
+
+<section class="band" id="dojo" style="background:var(--panel)">
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Practice terminal</h2>
+    <div class="row" role="group" aria-label="Operating system">
+      <span class="muted">I use</span>
+      <button id="os-nix" aria-pressed="true">Linux / macOS</button>
+      <button id="os-win" aria-pressed="false">Windows</button>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:8px">Both kinds of command work in either mode. If you use the other system's name, a yellow tip shows you yours. <kbd>↑</kbd> <kbd>↓</kbd> recall earlier commands, <kbd>Tab</kbd> completes names, and <code>help</code> lists everything.</p>
+  <div class="dojo">
+    <div class="term" id="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span id="title" style="margin-left:8px">student@laptop</span></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <form id="form" autocomplete="off"><span class="pr" id="prompt"></span><input id="cmd" aria-label="Type a command" spellcheck="false" autocapitalize="off"></form>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Missions</h3><span class="muted" id="count"></span></div>
+      <div class="meter"><b id="meter"></b></div>
+      <ol class="missions" id="missions"></ol>
+      <div class="row" style="margin-top:12px"><button id="reset">Reset the laptop</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="flash">
+<div class="wrap">
+  <h2>Flashcards: type the command</h2>
+  <p class="lede">You get a task and a system. Type the command from memory and press Enter. Getting a card right moves it to the back of the pile, and missing one brings it back sooner.</p>
+  <div class="flash card">
+    <div class="row" style="justify-content:space-between"><span class="muted" id="fsys"></span><span class="muted" id="fscore"></span></div>
+    <div class="q" id="fq"></div>
+    <form id="fform" class="row" autocomplete="off"><input id="fin" aria-label="Your command" spellcheck="false" autocapitalize="off" style="flex:1"><button class="primary">Check</button><button type="button" id="fskip">Show me</button></form>
+    <div class="verdict" id="fv" aria-live="polite"></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="sheet" style="background:var(--panel)">
+<div class="wrap">
+  <h2>Cheat sheet</h2>
+  <p class="lede">These are the same 25 commands as <a href="https://github.com/navtanrayachuri/zero-to-ai-engineer/blob/main/weeks/week-01-developer-environment-linux-cli/cli-commands.md">cli-commands.md</a> in the repository, and there you'll find the memory tricks and a printable drill.</p>
+  <div class="tablewrap"><table id="table"></table></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="muted">Zero to AI Engineer · open source at <a href="https://github.com/navtanrayachuri/zero-to-ai-engineer">github.com/navtanrayachuri/zero-to-ai-engineer</a>. Your progress is saved in this browser only.</p></div></footer>
+
+<script>
+"use strict";
+/* ---------- the 25 commands (one source for the sheet, the flashcards and the tips) ---------- */
+const GROUPS=["File & directory navigation","File & folder management","Viewing & searching text","System info & processes","Networking & help"];
+const C=[
+ [0,"List files","dir","ls","ls / Get-ChildItem","Lists files and folders here. Hidden too: ls -la or dir /a.",["dir"],["ls","ls -la","ls -l","ls -a"]],
+ [0,"Change into the Documents folder","cd Documents","cd Documents","cd Documents","cd .. goes up one level.",["cd documents"],["cd documents"]],
+ [0,"Print the folder you're in","cd","pwd","pwd","Shows the full path of the current folder.",["cd","echo %cd%"],["pwd"]],
+ [0,"Clear the screen","cls","clear","cls / clear","Wipes old output. Ctrl+L on Linux/macOS.",["cls"],["clear"]],
+ [0,"Show a folder tree","tree","tree (or find .)","tree","Draws every subfolder as a tree.",["tree"],["tree","find ."]],
+ [1,"Create a folder called Projects","mkdir Projects","mkdir Projects","mkdir Projects","mkdir -p a/b/c makes the whole path.",["mkdir projects","md projects"],["mkdir projects"]],
+ [1,"Remove the empty folder old","rmdir old","rmdir old","rmdir old","Only works if it's empty. Full folder: rmdir /s or rm -rf (no undo).",["rmdir old","rd old"],["rmdir old"]],
+ [1,"Create an empty file notes.txt","type nul > notes.txt","touch notes.txt","ni notes.txt","Makes a blank file.",["type nul > notes.txt","type nul >notes.txt"],["touch notes.txt"]],
+ [1,"Copy file.txt to backup.txt","copy file.txt backup.txt","cp file.txt backup.txt","cp file.txt backup.txt","Add -r to copy a folder on Linux/macOS.",["copy file.txt backup.txt"],["cp file.txt backup.txt"]],
+ [1,"Rename old.txt to new.txt","ren old.txt new.txt","mv old.txt new.txt","mv old.txt new.txt","Moving within the same folder is renaming.",["ren old.txt new.txt","move old.txt new.txt","rename old.txt new.txt"],["mv old.txt new.txt"]],
+ [1,"Delete file.txt","del file.txt","rm file.txt","rm file.txt","Skips the Recycle Bin/Trash. Gone for good.",["del file.txt","erase file.txt"],["rm file.txt"]],
+ [2,"Print the contents of log.txt","type log.txt","cat log.txt","cat log.txt","cat comes from concatenate.",["type log.txt"],["cat log.txt"]],
+ [2,"Page through a huge log.txt","more log.txt","less log.txt","more log.txt","In less: Space forward, b back, /word search, q quit.",["more log.txt"],["less log.txt","more log.txt"]],
+ [2,'Find lines containing "error" in log.txt','findstr "error" log.txt','grep "error" log.txt',"Select-String error log.txt","grep = grab the lines that match. -i ignores case.",['findstr "error" log.txt',"findstr error log.txt"],['grep "error" log.txt',"grep error log.txt","grep 'error' log.txt"]],
+ [2,"Find every .py file under this folder","dir /s *.py","find . -name \"*.py\"","Get-ChildItem -Recurse *.py","Searches by file name, not by contents.",["dir /s *.py","dir *.py /s","where /r . *.py"],['find . -name "*.py"',"find . -name '*.py'","find . -name *.py"]],
+ [2,"Compare a.txt with b.txt","fc a.txt b.txt","diff a.txt b.txt","Compare-Object","No output from diff means the files are identical.",["fc a.txt b.txt"],["diff a.txt b.txt"]],
+ [3,"List running programs","tasklist","ps / top","Get-Process","Shows each program's process ID (PID).",["tasklist"],["ps","top","ps aux","ps -ef"]],
+ [3,"Force-quit the program with PID 1234","taskkill /PID 1234 /F","kill 1234","Stop-Process -Id 1234","Try plain kill first; kill -9 if it won't stop.",["taskkill /pid 1234 /f","taskkill /f /pid 1234","taskkill /pid 1234"],["kill 1234","kill -9 1234"]],
+ [3,"Show OS and system details","systeminfo","uname -a","Get-ComputerInfo","OS version and CPU architecture.",["systeminfo"],["uname -a","uname"]],
+ [3,"Check free disk space","wmic logicaldisk","df -h","Get-PSDrive","-h means human-readable sizes. New Windows 11 builds drop wmic.",["wmic logicaldisk","wmic logicaldisk get size,freespace,caption"],["df -h","df"]],
+ [3,"Show which user you're logged in as","whoami","whoami","whoami","Same everywhere.",["whoami"],["whoami"]],
+ [4,"Show your IP address","ipconfig","ip a (Linux) / ifconfig (macOS)","ipconfig","Lists network adapters and addresses.",["ipconfig","ipconfig /all"],["ip a","ifconfig","ip addr"]],
+ [4,"Test the connection to google.com","ping google.com","ping google.com","ping google.com","The time= number is latency. Ctrl+C stops it on Linux/macOS.",["ping google.com"],["ping google.com","ping -c 4 google.com"]],
+ [4,"Show the commands you typed recently","doskey /history","history","history","↑ recalls one at a time; Ctrl+R searches.",["doskey /history"],["history"]],
+ [4,"Get help for the ls / dir command","dir /?","man ls","Get-Help ls","In man, press q to quit.",["dir /?","help dir"],["man ls","ls --help"]]
+];
+
+/* ---------- state ---------- */
+const KEY="zero-to-ai-week01-terminal";
+let S;
+const HOME="/home/student";
+const f=t=>({type:"f",t}),d=c=>({type:"d",c:c||{}});
+const freshFS=()=>d({home:d({student:d({
+ ".bashrc":f("# shell settings\nalias ll='ls -la'\n"),
+ ".venv":d({bin:d({python:f("(binary)")})}),
+ "Documents":d({"essay.txt":f("Why I want to be an AI engineer.\nDraft 1.\n"),"todo.txt":f("finish week 1\nset up git\nread the primer\n")}),
+ "Downloads":d({"photo.jpg":f("(image)"),"setup.exe":f("(program)")}),
+ "logs":d({"app.log":f("10:01 INFO server started\n10:02 INFO user login\n10:05 ERROR disk full on /tmp\n10:06 INFO retry\n10:07 error timeout talking to db\n10:09 INFO all good\n")}),
+ "projects":d({"calc.py":f("print(2 + 2)\n"),"scholar":d({"app.py":f("import utils\nprint('ScholarStack v0.0')\n"),"utils.py":f("def add(a, b):\n    return a + b\n")})}),
+ "draft_v1.txt":f("ScholarStack plan\nstep 1: flashcards\nstep 2: study log\n"),
+ "draft_v2.txt":f("ScholarStack plan\nstep 1: flashcards\nstep 2: study timer\nstep 3: study log\n")
+})})});
+const freshProcs=()=>[{pid:1,name:"init"},{pid:101,name:"bash"},{pid:202,name:"python study_timer.py   (not responding)"},{pid:303,name:"code (VS Code)"}];
+const fresh=()=>({os:"nix",fs:freshFS(),cwd:HOME,procs:freshProcs(),hist:[],log:[],done:{},fc:{score:0,seen:0}});
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.fs)return s}catch(e){}return fresh()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S=load();
+
+/* ---------- file system helpers ---------- */
+const norm=p=>{p=p.replace(/\\/g,"/").replace(/^c:/i,"");if(/^\/users\/student/i.test(p))p=HOME+p.slice(14);
+ if(p==="~"||p.startsWith("~/"))p=HOME+p.slice(1);
+ const parts=(p.startsWith("/")?p:S.cwd+"/"+p).split("/"),out=[];
+ for(const x of parts){if(!x||x===".")continue;if(x==="..")out.pop();else out.push(x)}
+ return "/"+out.join("/")};
+const node=p=>{let n=S.fs;for(const x of p.split("/").filter(Boolean)){if(n.type!=="d")return null;
+ const k=Object.keys(n.c).find(k=>k===x)||Object.keys(n.c).find(k=>k.toLowerCase()===x.toLowerCase());if(!k)return null;n=n.c[k]}return n};
+const parent=p=>{const i=p.lastIndexOf("/");return [p.slice(0,i)||"/",p.slice(i+1)]};
+const show=p=>S.os==="win"?"C:"+(p.startsWith(HOME)?"\\Users\\student"+p.slice(HOME.length):p).replace(/\//g,"\\"):(p.startsWith(HOME)?"~"+p.slice(HOME.length):p);
+const glob=(pat,name)=>new RegExp("^"+pat.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$","i").test(name);
+const walk=(p,n,fn)=>{fn(p,n);if(n.type==="d")for(const k of Object.keys(n.c).sort())walk(p+"/"+k,n.c[k],fn)};
+
+/* ---------- terminal output ---------- */
+const out=document.getElementById("out"),inp=document.getElementById("cmd"),promptEl=document.getElementById("prompt");
+const line=(text,cls)=>{const s=document.createElement("div");if(cls)s.className=cls;s.textContent=text;out.appendChild(s);return s};
+const drawPrompt=()=>{promptEl.textContent=S.os==="win"?show(S.cwd)+">":"student@laptop:"+show(S.cwd)+"$";
+ document.getElementById("title").textContent=S.os==="win"?"Command Prompt":"student@laptop: bash"};
+
+/* ---------- commands ---------- */
+class E extends Error{}
+const WIN=new Set(["dir","cls","type","copy","move","ren","rename","del","erase","findstr","fc","tasklist","taskkill","systeminfo","wmic","ipconfig","doskey","md","rd"]);
+const NIX=new Set(["ls","pwd","clear","touch","cp","mv","rm","cat","less","grep","find","diff","ps","top","kill","uname","df","ifconfig","ip","history","man","tail","head"]);
+const MAP={dir:"ls",cls:"clear",type:"cat",copy:"cp",move:"mv",ren:"mv",rename:"mv",del:"rm",erase:"rm",findstr:"grep",fc:"diff",tasklist:"ps",top:"ps",taskkill:"kill",systeminfo:"uname",wmic:"df",ipconfig:"ip",ifconfig:"ip",doskey:"history",md:"mkdir",rd:"rmdir",more:"less",help:"man"};
+const TIP={ls:"dir",pwd:"cd",clear:"cls",touch:"type nul > name",cp:"copy",mv:"move or ren",rm:"del",cat:"type",less:"more",grep:"findstr",find:"dir /s",diff:"fc",ps:"tasklist",top:"tasklist",kill:"taskkill /PID n /F",uname:"systeminfo",df:"wmic logicaldisk",ip:"ipconfig",ifconfig:"ipconfig",history:"doskey /history",man:"help or /?"};
+const TIPN={dir:"ls",cls:"clear",type:"cat",copy:"cp",move:"mv",ren:"mv",del:"rm",findstr:"grep",fc:"diff",tasklist:"ps",taskkill:"kill",systeminfo:"uname -a",wmic:"df -h",ipconfig:"ip a (Linux) or ifconfig (macOS)",doskey:"history",md:"mkdir",rd:"rmdir"};
+const MAN={ls:"ls [-a] [-l] [folder]  list files. -a shows hidden ones (names starting with .)",cd:"cd folder  move into a folder. cd .. goes up, cd ~ goes home",pwd:"pwd  print the working directory (where you are)",clear:"clear  wipe the screen",tree:"tree [folder]  draw the folder as a tree",mkdir:"mkdir [-p] name  make a folder. -p makes the whole path",rmdir:"rmdir name  remove an EMPTY folder",touch:"touch name  create an empty file",cp:"cp [-r] from to  copy a file (-r for a folder)",mv:"mv from to  move or rename",rm:"rm [-r] name  delete for good (-r for a folder)",cat:"cat file  print a file",less:"less file  page through a file (here it just prints it)",grep:"grep [-i] word file  print lines that contain word. -i ignores case",find:"find [folder] -name \"*.py\"  find files by name",diff:"diff a b  show lines that differ. No output = identical",ps:"ps  list running programs and their PIDs",kill:"kill PID  stop a program",uname:"uname -a  show system details",df:"df -h  show disk space",whoami:"whoami  show your user name",ip:"ip a  show network addresses",ping:"ping [-c n] host  test a connection and measure latency",history:"history  list the commands you typed",man:"man command  show help for a command",echo:"echo text [> file | >> file]  print text, or write (>) / append (>>) it to a file",tail:"tail [-n N]  show the last N lines (use after a pipe |)",head:"head [-n N]  show the first N lines"};
+
+const flags=a=>a.filter(x=>/^-[a-z]+$/i.test(x)||/^\/[a-z?]$/i.test(x)).map(x=>x.toLowerCase());
+const plain=a=>a.filter(x=>!(/^-[a-z]+$/i.test(x)||/^\/[a-z?]$/i.test(x)));
+const need=(a,n,u)=>{if(a.length<n)throw new E("usage: "+u)};
+
+const CMDS={
+ ls(a){const fl=flags(a),all=fl.some(x=>x.includes("a")||x==="/a"),long=fl.some(x=>x.includes("l"));const p=plain(a)[0];
+  if(p&&p.includes("*")&&fl.includes("/s"))return CMDS.find([".","-name",p]);
+  const t=norm(p||".");const n=node(t);if(!n)throw new E("ls: cannot access '"+(p||".")+"': No such file or directory");
+  if(n.type==="f")return parent(t)[1];
+  const ks=Object.keys(n.c).sort().filter(k=>all||!k.startsWith("."));
+  if(all)ks.unshift(".","..");
+  return {rich:ks.map(k=>{const c=n.c[k];const isd=k==="."||k===".."||c.type==="d";return [long?(isd?"drwxr-xr-x  ":"-rw-r--r--  ")+(isd?"":String((c.t||"").length).padStart(4)+"  ")+k:k+(isd?"/":""),isd?"dir":""]})}},
+ cd(a){const p=plain(a)[0];if(!p){if(S.os==="win")return show(S.cwd);S.cwd=HOME;return ""}
+  const t=norm(p),n=node(t);if(!n)throw new E("cd: "+p+": No such file or directory");if(n.type!=="d")throw new E("cd: "+p+": Not a directory");
+  S.cwd=fixCase(t);return ""},
+ pwd(){return S.cwd},
+ clear(){out.innerHTML="";return ""},
+ tree(a){const t=norm(plain(a)[0]||"."),n=node(t);if(!n||n.type!=="d")throw new E("tree: not a folder");
+  const lines=[show(t)];let dirs=0,files=0;
+  const rec=(n,pre)=>{const ks=Object.keys(n.c).sort().filter(k=>!k.startsWith("."));ks.forEach((k,i)=>{const last=i===ks.length-1,c=n.c[k];
+   lines.push(pre+(last?"└── ":"├── ")+k+(c.type==="d"?"/":""));if(c.type==="d"){dirs++;rec(c,pre+(last?"    ":"│   "))}else files++})};
+  rec(n,"");lines.push("",dirs+" directories, "+files+" files");return lines.join("\n")},
+ mkdir(a){const ps=plain(a);need(ps,1,"mkdir [-p] name");const deep=flags(a).includes("-p")||S.os==="win";
+  for(const p of ps){const t=norm(p);if(node(t))throw new E("mkdir: cannot create directory '"+p+"': File exists");
+   const [par,name]=parent(t);let pn=node(par);
+   if(!pn){if(!deep)throw new E("mkdir: cannot create directory '"+p+"': No such file or directory (tip: mkdir -p makes the whole path)");
+    let cur=S.fs;for(const x of t.split("/").filter(Boolean)){if(!cur.c[x])cur.c[x]=d();cur=cur.c[x]}}
+   else pn.c[name]=d()}return ""},
+ rmdir(a){const ps=plain(a);need(ps,1,"rmdir name");const t=norm(ps[0]),n=node(t);if(!n)throw new E("rmdir: '"+ps[0]+"': No such file or directory");
+  if(n.type!=="d")throw new E("rmdir: '"+ps[0]+"': Not a directory");
+  if(Object.keys(n.c).length&&!flags(a).includes("/s"))throw new E("rmdir: failed to remove '"+ps[0]+"': Directory not empty");
+  const [par,name]=parent(fixCase(t));delete node(par).c[name];return ""},
+ touch(a){const ps=plain(a);need(ps,1,"touch name");for(const p of ps){const t=norm(p);if(!node(t)){const [par,name]=parent(t),pn=node(par);if(!pn)throw new E("touch: cannot touch '"+p+"': No such file or directory");pn.c[name]=f("")}}return ""},
+ cp(a){const ps=plain(a);need(ps,2,"cp from to");const s=norm(ps[0]),n=node(s);if(!n)throw new E("cp: cannot stat '"+ps[0]+"': No such file or directory");
+  if(n.type==="d"&&!flags(a).includes("-r"))throw new E("cp: -r not specified; omitting directory '"+ps[0]+"'");
+  let t=norm(ps[1]);const tn=node(t);if(tn&&tn.type==="d")t=t+"/"+parent(s)[1];const [par,name]=parent(t),pn=node(par);if(!pn)throw new E("cp: target folder does not exist");
+  pn.c[name]=JSON.parse(JSON.stringify(n));return S.os==="win"?"        1 file(s) copied.":""},
+ mv(a){const ps=plain(a);need(ps,2,"mv from to");const s=fixCase(norm(ps[0])),n=node(s);if(!n)throw new E("mv: cannot stat '"+ps[0]+"': No such file or directory");
+  let t=norm(ps[1]);const tn=node(t);if(tn&&tn.type==="d")t=t+"/"+parent(s)[1];
+  if(S.os==="win"&&!ps[1].includes("/")&&!ps[1].includes("\\")&&!tn)t=parent(s)[0]+"/"+ps[1];
+  const [par,name]=parent(t),pn=node(par);if(!pn)throw new E("mv: target folder does not exist");
+  const [sp,sn]=parent(s);delete node(sp).c[sn];pn.c[name]=n;return ""},
+ rm(a){const ps=plain(a);need(ps,1,"rm [-r] name");const rec=flags(a).some(x=>x.includes("r"));
+  for(const p of ps){if(p.includes("*")){const dirn=node(S.cwd);const ks=Object.keys(dirn.c).filter(k=>glob(p,k)&&dirn.c[k].type==="f");if(!ks.length)throw new E("rm: no match for "+p);ks.forEach(k=>delete dirn.c[k]);continue}
+   const t=fixCase(norm(p)),n=node(t);if(!n)throw new E("rm: cannot remove '"+p+"': No such file or directory");
+   if(t===HOME||t==="/"||t==="/home")throw new E("rm: refusing to delete your whole home folder. On a real computer this would be a disaster!");
+   if(n.type==="d"&&!rec)throw new E("rm: cannot remove '"+p+"': Is a directory (use rm -r, carefully)");
+   const [par,name]=parent(t);delete node(par).c[name]}return ""},
+ cat(a,stdin){const ps=plain(a);if(!ps.length&&stdin!=null)return stdin;need(ps,1,"cat file");
+  return ps.map(p=>{const n=node(norm(p));if(!n)throw new E("cat: "+p+": No such file or directory");if(n.type==="d")throw new E("cat: "+p+": Is a directory");return n.t.replace(/\n$/,"")}).join("\n")},
+ less(a,stdin){const r=CMDS.cat(a,stdin);return r+"\n(end. In a real terminal you'd scroll with Space and press q to quit)"},
+ grep(a,stdin){let ps=plain(a),fl=flags(a);const ic=fl.some(x=>x.includes("i")||x==="/i");need(ps,1,"grep word file");const word=ps[0];
+  let text=stdin;if(ps[1]){const n=node(norm(ps[1]));if(!n)throw new E("grep: "+ps[1]+": No such file or directory");if(n.type==="d")throw new E("grep: "+ps[1]+": Is a directory");text=n.t}
+  if(text==null)throw new E("usage: grep word file");
+  const hits=text.split("\n").filter(l=>ic?l.toLowerCase().includes(word.toLowerCase()):l.includes(word));return hits.join("\n")},
+ find(a){const ps=a.slice();let start=".",pat="*";const i=ps.findIndex(x=>x==="-name"||x==="-iname");if(i>=0){pat=ps[i+1]||"*";ps.splice(i,2)}if(ps[0])start=ps[0];
+  const t=norm(start),n=node(t);if(!n)throw new E("find: '"+start+"': No such file or directory");const res=[];
+  walk(t,n,(p,x)=>{const nm=parent(p)[1];if(i<0||glob(pat,nm))res.push(start==="."?"."+p.slice(t.length):show(p))});return res.join("\n")},
+ diff(a){const ps=plain(a);need(ps,2,"diff a b");const A=node(norm(ps[0])),B=node(norm(ps[1]));if(!A||!B)throw new E("diff: file not found");
+  const x=A.t.split("\n"),y=B.t.split("\n"),o=[];const sx=new Set(y),sy=new Set(x);x.forEach(l=>{if(!sx.has(l)&&l)o.push("< "+l)});y.forEach(l=>{if(!sy.has(l)&&l)o.push("> "+l)});
+  return o.length?o.join("\n"):(S.os==="win"?"FC: no differences encountered":"")},
+ ps(){return "  PID  COMMAND\n"+S.procs.map(p=>String(p.pid).padStart(5)+"  "+p.name).join("\n")},
+ kill(a){const nums=a.filter(x=>/^\d+$/.test(x));need(nums,1,"kill PID");const pid=+nums[0];const i=S.procs.findIndex(p=>p.pid===pid);
+  if(i<0)throw new E("kill: ("+pid+") - No such process");if(pid===1||pid===101)throw new E("kill: you'd be stopping the system or this very terminal. Try another PID.");
+  const nm=S.procs[i].name;S.procs.splice(i,1);return S.os==="win"?'SUCCESS: The process "'+nm.split(" ")[0]+'" with PID '+pid+" has been terminated.":"[stopped] "+nm},
+ uname(){return S.os==="win"?"OS Name: Microsoft Windows 11 Home\nSystem Type: x64-based PC\nTotal Physical Memory: 16,384 MB":"Linux laptop 6.8.0-generic #1 SMP x86_64 GNU/Linux"},
+ df(){return S.os==="win"?"Caption  FreeSpace      Size\nC:       201326592000   512110190592":"Filesystem  Size  Used Avail Use% Mounted on\n/dev/sda1   477G  290G  187G  61% /"},
+ whoami(){return S.os==="win"?"laptop\\student":"student"},
+ ip(){return S.os==="win"?"Wireless LAN adapter Wi-Fi:\n   IPv4 Address. . . : 192.168.1.42\n   Subnet Mask . . . : 255.255.255.0\n   Default Gateway . : 192.168.1.1":"2: wlan0: <BROADCAST,MULTICAST,UP>\n    inet 192.168.1.42/24 brd 192.168.1.255 scope global wlan0"},
+ ping(a){const host=plain(a).find(x=>!/^\d+$/.test(x))||"";need([host].filter(Boolean),1,"ping host");const n=+(a.find(x=>/^\d+$/.test(x))||4);const k=Math.min(n,6);
+  const ms=[];const lines=["PING "+host+" (142.250.80.46): 56 data bytes"];for(let i=0;i<k;i++){const t=(12+Math.random()*18).toFixed(1);ms.push(+t);lines.push("64 bytes from "+host+": icmp_seq="+(i+1)+" time="+t+" ms")}
+  lines.push("--- "+k+" packets sent, "+k+" received, 0% loss. average latency "+(ms.reduce((x,y)=>x+y)/k).toFixed(1)+" ms ---");return lines.join("\n")},
+ history(){return S.hist.map((h,i)=>String(i+1).padStart(4)+"  "+h).join("\n")},
+ man(a){const c=plain(a)[0];if(!c)return "Commands you can try here:\n"+Object.keys(MAN).join("  ")+"\nType  man <command>  for one. Windows names (dir, type, copy, del, findstr, ...) work too.";
+  const k=MAP[c.toLowerCase()]||c.toLowerCase();if(!MAN[k])throw new E("No manual entry for "+c);return MAN[k]},
+ echo(a){return a.join(" ")},
+ tail(a,stdin){const [n,rest]=count(a);const t=stdin!=null?stdin:CMDS.cat(rest);return t.split("\n").slice(-n).join("\n")},
+ head(a,stdin){const [n,rest]=count(a);const t=stdin!=null?stdin:CMDS.cat(rest);return t.split("\n").slice(0,n).join("\n")}
+};
+const count=a=>{let n=10;const rest=[];for(let i=0;i<a.length;i++){const x=a[i];if(/^-\d+$/.test(x))n=+x.slice(1);else if(x==="-n"&&/^\d+$/.test(a[i+1]||"")){n=+a[i+1];i++}else rest.push(x)}return [n,rest]};
+const fixCase=p=>{let n=S.fs,o="";for(const x of p.split("/").filter(Boolean)){const k=n.c&&(Object.keys(n.c).find(k=>k===x)||Object.keys(n.c).find(k=>k.toLowerCase()===x.toLowerCase()));if(!k)return p;o+="/"+k;n=n.c[k]}return o||"/"};
+
+const tokenize=s=>{const t=[];let cur="",q=null,has=false;for(const ch of s){if(q){if(ch===q)q=null;else cur+=ch}else if(ch==='"'||ch==="'"){q=ch;has=true}else if(/\s/.test(ch)){if(cur||has)t.push(cur);cur="";has=false}else if(ch==="|"||ch===">"){if(cur||has)t.push(cur);cur="";has=false;if(ch===">"&&t[t.length-1]===">")t[t.length-1]=">>";else t.push(ch)}else cur+=ch}
+ if(q)throw new E("missing closing quote");if(cur||has)t.push(cur);return t};
+
+function run(raw){
+ const s=raw.trim();if(!s)return;S.hist.push(s);
+ line((S.os==="win"?show(S.cwd)+">":"student@laptop:"+show(S.cwd)+"$")+" ","pr").appendChild(Object.assign(document.createElement("span"),{className:"cmd",textContent:s}));
+ try{
+  let toks=tokenize(s);
+  // Windows: "type nul > file" makes an empty file; "doskey /history"; "dir /?" etc.
+  let redir=null;const ri=toks.findIndex(x=>x===">"||x===">>");if(ri>=0){redir={mode:toks[ri],file:toks[ri+1]};if(!redir.file)throw new E("missing file name after "+toks[ri]);toks=toks.slice(0,ri)}
+  const stages=[];let cur=[];for(const x of toks){if(x==="|"){stages.push(cur);cur=[]}else cur.push(x)}stages.push(cur);
+  let data=null,lastName="";
+  for(const st of stages){if(!st.length)throw new E("syntax error near |");
+   let [name,...args]=st;let low=name.toLowerCase(),asked=false;
+   if(args.includes("/?")||args.includes("--help")){args=[low];low="man";asked=true}
+   if(low==="type"&&args[0]&&args[0].toLowerCase()==="nul"){args=[];data="";lastName="touch";S.log.push({c:"touch",a:[redir&&redir.file]});continue}
+   const canon=MAP[low]||low;const fn=CMDS[canon];
+   if(!fn)throw new E((S.os==="win"?"'"+name+"' is not recognized as an internal or external command.":name+": command not found")+"  (type help to see what works here)");
+   if(!asked&&S.os==="win"&&NIX.has(low)&&TIP[low]&&!["cd","mkdir","ping","whoami","tree","rmdir"].includes(low))line("tip: on Windows CMD this is  "+TIP[low],"tip");
+   if(S.os==="nix"&&WIN.has(low)&&TIPN[low])line("tip: on Linux/macOS this is  "+TIPN[low],"tip");
+   const r=fn(args,data);lastName=canon;S.log.push({c:canon,a:args.map(x=>x.toLowerCase()),raw:low,out:typeof r==="string"?r:""});
+   data=r}
+  if(redir){const t=norm(redir.file),[par,name]=parent(t),pn=node(par);if(!pn)throw new E("no such folder for "+redir.file);
+   const text=typeof data==="string"?data:"";const ex=pn.c[Object.keys(pn.c).find(k=>k.toLowerCase()===name.toLowerCase())||name];
+   if(redir.mode===">>"&&ex&&ex.type==="f")ex.t+=text+(text?"\n":"");else pn.c[ex?Object.keys(pn.c).find(k=>k.toLowerCase()===name.toLowerCase()):name]=f(text+(text?"\n":""));
+   S.log.push({c:"redir",a:[redir.mode,name.toLowerCase()],from:lastName});data=""}
+  if(data&&data.rich)data.rich.forEach(([t,c])=>line(t,c));
+  else if(data)line(data);
+  else if(lastName==="grep")line("(no matching lines)","dim");
+  else if(lastName==="diff")line("(no output: the files are identical)","dim");
+ }catch(e){if(e instanceof E)line(e.message,"err");else{line("something went wrong: "+e.message,"err");console.error(e)}}
+ checkMissions();save();drawPrompt();out.scrollTop=out.scrollHeight}
+
+/* ---------- missions ---------- */
+const used=(c,test)=>S.log.some(l=>l.c===c&&(!test||test(l)));
+const has=p=>!!node(p);
+const M=[
+ ["Find out where you are.",'pwd (Windows: cd)',()=>used("pwd")||used("cd",l=>!l.a.length&&S.os==="win")],
+ ["List the files in your home folder.",'ls (Windows: dir)',()=>used("ls")],
+ ["Show the hidden files too (names that start with a dot).",'ls -la (Windows: dir /a)',()=>used("ls",l=>l.a.some(x=>/^-\w*a/.test(x)||x==="/a"))],
+ ["Move into the Documents folder.",'cd Documents',()=>S.cwd.toLowerCase().endsWith("/documents")||S.done[4]],
+ ["Read todo.txt.",'cat todo.txt (Windows: type todo.txt)',()=>used("cat",l=>l.a.some(x=>x.includes("todo")))],
+ ["Go back up one level, to your home folder.",'cd ..',()=>S.done[4]&&S.cwd===HOME],
+ ["Clear the screen.",'clear (Windows: cls)',()=>used("clear")],
+ ["Make the folders code/week01 in one command.",'mkdir -p code/week01',()=>has(HOME+"/code/week01")],
+ ["Go into code/week01 and create an empty file notes.md.",'cd code/week01  then  touch notes.md (Windows: type nul > notes.md)',()=>has(HOME+"/code/week01/notes.md")],
+ ['Write the words "hello terminal" into notes.md.','echo hello terminal > notes.md',()=>{const n=node(HOME+"/code/week01/notes.md");return n&&/hello terminal/i.test(n.t)}],
+ ["Copy notes.md to backup.md.",'cp notes.md backup.md (Windows: copy)',()=>has(HOME+"/code/week01/backup.md")||S.done[12]],
+ ["Rename backup.md to old.md.",'mv backup.md old.md (Windows: ren backup.md old.md)',()=>has(HOME+"/code/week01/old.md")&&!has(HOME+"/code/week01/backup.md")||S.done[13]],
+ ["Delete old.md.",'rm old.md (Windows: del old.md)',()=>S.done[12]&&!has(HOME+"/code/week01/old.md")],
+ ["Draw your home folder as a tree.",'tree ~',()=>used("tree")],
+ ['Print only the lines in ~/logs/app.log that contain "error", any case.','grep -i error ~/logs/app.log (Windows: findstr /i error ...)',()=>used("grep",l=>l.a.some(x=>x.includes("app.log"))&&(l.a.includes("-i")||l.a.includes("/i")))],
+ ["Find every .py file under your home folder.",'find ~ -name "*.py" (Windows: dir /s *.py)',()=>used("find",l=>l.a.some(x=>x.includes(".py")))||used("ls",l=>l.a.includes("/s")&&l.a.some(x=>x.includes(".py")))],
+ ["Compare draft_v1.txt with draft_v2.txt in your home folder.",'diff ~/draft_v1.txt ~/draft_v2.txt (Windows: fc)',()=>used("diff")],
+ ["A study timer has frozen. Find its PID and stop it.",'ps, then kill 202 (Windows: tasklist, then taskkill /PID 202 /F)',()=>!S.procs.some(p=>p.pid===202)],
+ ["Check who you are, your system details and your disk space.",'whoami, uname -a, df -h',()=>used("whoami")&&used("uname")&&used("df")],
+ ["Find your IP address and ping google.com. Note the latency.",'ip a (Windows: ipconfig), then ping -c 3 google.com',()=>used("ip")&&used("ping")],
+ ["Show your last 5 commands using a pipe.",'history | tail -5',()=>used("tail",l=>true)&&S.log.some((l,i)=>l.c==="history")],
+ ["Open the help page for grep.",'man grep (Windows: findstr /?)',()=>used("man",l=>l.a.some(x=>x==="grep"||x==="findstr"))]
+];
+const ml=document.getElementById("missions");
+let openHint={};
+function drawMissions(){const firstOpen=M.findIndex((m,i)=>!S.done[i+1]);
+ ml.innerHTML=M.map((m,i)=>`<li class="${S.done[i+1]?"done":""} ${i===firstOpen?"now":""}"><span class="n">${i+1}</span><div><div class="t">${esc(m[0])}</div>${S.done[i+1]?"":openHint[i]?`<div class="hint">Try: <code>${esc(m[1])}</code></div>`:`<button class="linkbtn" data-h="${i}">Hint</button>`}</div></li>`).join("");
+ const n=Object.keys(S.done).length;document.getElementById("count").textContent=n+" of "+M.length;document.getElementById("meter").style.width=(100*n/M.length)+"%";
+ const now=ml.querySelector(".now");if(now&&ml.scrollHeight>ml.clientHeight)ml.scrollTop=Math.max(0,now.offsetTop-ml.offsetTop-60)}
+ml.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){openHint[b.dataset.h]=1;drawMissions()}});
+function checkMissions(){let any=false;M.forEach((m,i)=>{if(!S.done[i+1]){let ok=false;try{ok=m[2]()}catch(e){}if(ok){S.done[i+1]=1;any=true;line("✓ Mission "+(i+1)+" complete: "+m[0],"ok")}}});
+ if(any){drawMissions();if(Object.keys(S.done).length===M.length)line("★ All missions done. You know the 25 basic commands! Tick Week 1 Bronze in PROGRESS.md.","ok")}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- input handling ---------- */
+let hi=-1;
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";hi=-1;run(v)});
+inp.addEventListener("keydown",e=>{
+ if(e.key==="ArrowUp"){e.preventDefault();if(!S.hist.length)return;hi=hi<0?S.hist.length-1:Math.max(0,hi-1);inp.value=S.hist[hi]}
+ else if(e.key==="ArrowDown"){e.preventDefault();if(hi<0)return;hi++;if(hi>=S.hist.length){hi=-1;inp.value=""}else inp.value=S.hist[hi]}
+ else if(e.key==="Tab"){e.preventDefault();const parts=inp.value.split(" "),last=parts.pop()||"";const slash=Math.max(last.lastIndexOf("/"),last.lastIndexOf("\\"));
+  const dirPart=slash>=0?last.slice(0,slash+1):"",stem=slash>=0?last.slice(slash+1):last;const dn=node(norm(dirPart||"."));if(!dn||dn.type!=="d")return;
+  const ms=Object.keys(dn.c).filter(k=>k.toLowerCase().startsWith(stem.toLowerCase()));
+  if(ms.length===1){parts.push(dirPart+ms[0]+(dn.c[ms[0]].type==="d"?"/":""));inp.value=parts.join(" ")}else if(ms.length>1)line(ms.join("   "),"dim")}
+ else if(e.key==="l"&&e.ctrlKey){e.preventDefault();out.innerHTML=""}});
+document.getElementById("term").addEventListener("click",()=>{if(!getSelection().toString())inp.focus({preventScroll:true})});
+const setOS=os=>{S.os=os;document.getElementById("os-nix").setAttribute("aria-pressed",os==="nix");document.getElementById("os-win").setAttribute("aria-pressed",os==="win");drawPrompt();save();drawCard()};
+document.getElementById("os-nix").onclick=()=>{setOS("nix");line("Switched to Linux / macOS mode.","dim")};
+document.getElementById("os-win").onclick=()=>{setOS("win");line("Switched to Windows Command Prompt mode.","dim")};
+document.getElementById("reset").onclick=()=>{const os=S.os;S=fresh();S.os=os;out.innerHTML="";openHint={};welcome();drawMissions();drawPrompt();save();drawCard()};
+const welcome=()=>{line("Welcome to the terminal dojo. This is a pretend laptop: break anything you like.","dim");line("Start with mission 1 in the Missions list. Type  help  to see every command.","dim")};
+
+/* ---------- flashcards ---------- */
+let deck=[],card=null,answered=false;
+const nrm=s=>s.trim().toLowerCase().replace(/\s+/g," ").replace(/\s*>\s*/g," > ");
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function drawCard(){if(!deck.length)deck=shuffle(C.map((_,i)=>i));card=deck[0];answered=false;const c=C[card];
+ document.getElementById("fsys").textContent=(S.os==="win"?"Windows Command Prompt":"Linux / macOS")+" · "+GROUPS[c[0]];
+ document.getElementById("fq").textContent=c[1]+"?";document.getElementById("fin").value="";
+ document.getElementById("fv").textContent="";document.getElementById("fv").className="verdict";
+ document.getElementById("fscore").textContent=S.fc.score+" right of "+S.fc.seen}
+document.getElementById("fform").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("fin");
+ if(answered){drawCard();v.focus();return}
+ if(!v.value.trim())return;const c=C[card],ok=(S.os==="win"?c[6]:c[7]).map(nrm).includes(nrm(v.value));
+ S.fc.seen++;answered=true;const fv=document.getElementById("fv");
+ if(ok){S.fc.score++;deck.push(deck.shift());fv.className="verdict good";fv.textContent="Correct. "+c[5]+"  (Enter for the next card)"}
+ else{deck.splice(Math.min(3,deck.length),0,deck.shift());fv.className="verdict bad";fv.textContent="Not quite. The answer is  "+(S.os==="win"?c[2]:c[3])+"   "+c[5]+"  (Enter for the next card)"}
+ document.getElementById("fscore").textContent=S.fc.score+" right of "+S.fc.seen;save()});
+document.getElementById("fskip").onclick=()=>{const c=C[card];const fv=document.getElementById("fv");answered=true;fv.className="verdict";fv.textContent="Answer:  "+(S.os==="win"?c[2]:c[3])+"   "+c[5]+"  (Enter for the next card)";deck.splice(Math.min(3,deck.length),0,deck.shift());document.getElementById("fin").focus()};
+
+/* ---------- cheat sheet ---------- */
+(()=>{let h="<thead><tr><th>#</th><th>Task</th><th>Windows (CMD)</th><th>Linux / macOS</th><th>PowerShell</th><th>Notes</th></tr></thead><tbody>";let g=-1;
+ C.forEach((c,i)=>{if(c[0]!==g){g=c[0];h+=`<tr class="group"><td colspan="6">${g+1}. ${esc(GROUPS[g])}</td></tr>`}
+  h+=`<tr><td>${i+1}</td><td>${esc(c[1])}</td><td><code>${esc(c[2])}</code></td><td><code>${esc(c[3])}</code></td><td><code>${esc(c[4])}</code></td><td>${esc(c[5])}</td></tr>`});
+ document.getElementById("table").innerHTML=h+"</tbody>"})();
+
+/* ---------- start ---------- */
+const guessWin=/Win/.test(navigator.platform||navigator.userAgent);
+let firstVisit=true;try{firstVisit=!localStorage.getItem(KEY)}catch(e){}
+if(firstVisit&&guessWin)S.os="win";
+setOS(S.os);welcome();drawMissions();drawPrompt();
+</script>
+</body>
+</html>

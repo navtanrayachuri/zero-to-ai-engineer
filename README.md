@@ -68,7 +68,7 @@ Week-by-week topics are in [ROADMAP.md](ROADMAP.md); the full syllabus is in [SY
 | [`SYLLABUS.md`](SYLLABUS.md) | Every week's topics, DSA, patterns, diagram and challenges, plus the cross-cutting index |
 | [`weeks/`](weeks/) | One folder per week: `README.md`, `diagram.mmd`, `lesson.py`, `challenges/` (Bronze, Silver, Gold), `tests/`, `solution/` |
 | [`primer/`](primer/python-basics.md) | A from-zero Python primer for complete beginners, to use alongside Weeks 1 to 3 |
-| [`interactive/`](interactive/index.html) | A single-page interactive roadmap with Python lessons that run in the browser |
+| [`interactive/`](interactive/index.html) | The interactive roadmap with Python lessons that run in the browser, plus the [Week 1 terminal dojo](interactive/week-01-terminal.html) |
 | [`journal/`](journal/README.md) | The daily learning journal |
 | [`PROGRESS.md`](PROGRESS.md) | Bronze, Silver and Gold checkboxes for every week |
 

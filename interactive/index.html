@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line)}
   <div class="fig" id="map" aria-label="Metro map of the study year"></div>
   <div id="wkcard" class="card" aria-live="polite"></div>
   <div class="legend" id="legend"></div>
-  <nav class="nav"><a href="#lessons">Python primer</a><a href="#quiz">Primer quiz</a><a href="#print">Guides</a></nav>
+  <nav class="nav"><a href="week-01-terminal.html">Week 1 terminal dojo</a><a href="#lessons">Python primer</a><a href="#quiz">Primer quiz</a><a href="#print">Guides</a></nav>
  </div>
 </header>
 
@@ -188,6 +188,7 @@ const drawCard=()=>{const w=W[sel];const p=w[1];
  ${w[4]?`<p class="muted">${esc(w[4])}</p>`:""}<p><b>Silver challenge:</b> ${esc(w[5])}</p>
  <div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="wkdone" style="width:22px;height:22px;min-height:0;accent-color:${pc(p)}" ${S.done[sel]?"checked":""}> Week finished</label>
  <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${REPO}${w[6]}">Open the week on GitHub</a>
+ ${w[0]===1?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="week-01-terminal.html">Terminal dojo</a>`:""}
  ${w[0]<=4?`<button class="primary" id="openl">Python primer</button>`:""}
  <button id="prevw" aria-label="Previous week">Previous</button><button id="nextw" aria-label="Next week">Next</button></div>`;
  wkcard.querySelector("#wkdone").onchange=e=>{S.done[sel]=e.target.checked;save();curIdx=W.findIndex((v,i)=>!S.done[i]);if(curIdx<0)curIdx=W.length-1;render()};
